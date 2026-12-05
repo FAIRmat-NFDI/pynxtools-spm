@@ -5,6 +5,7 @@ Functionality tests for functions and classes developed in spm reader
 import copy
 
 import pytest
+from pynxtools.dataconverter.template import Template
 
 from pynxtools_spm.nxformatters.base_formatter import (
     CONVERT_DICT,
@@ -12,7 +13,10 @@ from pynxtools_spm.nxformatters.base_formatter import (
     write_multiple_concepts_instance,
 )
 from pynxtools_spm.nxformatters.bruker.bruker_spm_afm import BrukerSpmAFM
-from pynxtools_spm.nxformatters.helpers import replace_variadic_name_part
+from pynxtools_spm.nxformatters.helpers import (
+    fix_entry_default,
+    replace_variadic_name_part,
+)
 
 
 @pytest.mark.parametrize(
@@ -125,3 +129,31 @@ def test_write_multiple_concepts_instance_expands_variadic_instances():
     # and is renamed later by flatten_and_replace via the CONVERT_DICT entry.
     assert result["citeID"] == eln_dict["citeID"]
     assert convert_mapping["citeID"] == "citeID[cite_id]"
+
+
+@pytest.mark.parametrize(
+    "default, groups, expected",
+    [
+        # Named group exists: keep it
+        ("z_backward", ["z_backward", "z_forward"], "z_backward"),
+        # Named group missing: prefer a forward scan
+        ("amplitude_backward", ["current_backward", "z_forward"], "z_forward"),
+        # Named group missing, no forward scan: first group by name
+        ("current", ["SCAN_DATA[scan_b]", "SCAN_DATA[scan_a]"], "scan_a"),
+        # Empty name: fall back too
+        ("", ["z_backward"], "z_backward"),
+        # No NXdata group at all: empty @default
+        ("current", [], ""),
+    ],
+)
+def test_fix_entry_default(default, groups, expected):
+    template = Template()
+    template["/ENTRY[entry]/@default"] = default
+    for grp in groups:
+        template[f"/ENTRY[entry]/{grp}/@signal"] = "Z"
+    # A nested group with @signal is not directly under the entry
+    template["/ENTRY[entry]/instrument/nested/@signal"] = "Z"
+
+    fix_entry_default(template)
+
+    assert template.get("/ENTRY[entry]/@default") == expected

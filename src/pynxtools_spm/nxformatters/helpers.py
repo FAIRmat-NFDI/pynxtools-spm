@@ -533,3 +533,37 @@ def transfer_plain_template_to_nested_dict(template, nested_dict):
     for key, value in template.items():
         _, rest = key.split("/", 1)
         split_each_key(key=rest, final_val=value, nested_dict=nested_dict)
+
+
+def fix_entry_default(template) -> None:
+    """Point each entry's `@default` to an NXdata group that exists.
+
+    If the named group is missing, use another NXdata group (forward scans
+    first). If the entry has no NXdata group, set `@default` to "".
+    """
+    entry_default = re.compile(r"^(/ENTRY\[[^\]]+\])/@default$")
+    for key in [k for k in template.keys() if entry_default.match(k)]:
+        entry_path = entry_default.match(key).group(1)
+        # An NXdata group directly under the entry always has a `@signal`
+        signal_key = re.compile(rf"^{re.escape(entry_path)}/([^/]+)/@signal$")
+        groups = sorted(
+            get_actual_from_variadic_name(m.group(1))
+            for k in template.keys()
+            if (m := signal_key.match(k)) and template[k]
+        )
+        default = template[key]
+        if default in groups:
+            continue
+        if not groups:
+            if default:
+                logger.warning(
+                    f"No NXdata group in {entry_path}, emptying @default ({default})."
+                )
+            template[key] = ""
+            continue
+        new_default = next((g for g in groups if "forward" in g), groups[0])
+        logger.warning(
+            f"NXdata group '{default}' from @default does not exist in "
+            f"{entry_path}, using '{new_default}' instead."
+        )
+        template[key] = new_default
