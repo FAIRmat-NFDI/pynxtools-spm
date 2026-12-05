@@ -43,6 +43,7 @@ from pynxtools.units import ureg
 from pynxtools_spm.nxformatters.helpers import (
     _get_data_unit_and_others,
     add_local_timezone,
+    fix_entry_default,
     replace_variadic_name_part,
     to_intended_t,
     unit_short,
@@ -800,6 +801,8 @@ class SPMformatter(ABC):
             for key, typ in field_to_type.items():
                 if re.search(pattern=rf"{key}", string=template_key):
                     self.template[template_key] = typ(val)
+
+        fix_entry_default(self.template)
 
     def template_data_units_and_others(
         self,
