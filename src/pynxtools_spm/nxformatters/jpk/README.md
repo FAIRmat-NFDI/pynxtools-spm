@@ -51,7 +51,7 @@ JPK describes the scan frame as a grid:
 |---|---|
 | `Grid_x0`, `Grid_y0` | the grid origin: the lower-left corner of the frame |
 | `Grid_uLength`, `Grid_vLength` | the frame size along x and y |
-| `Grid_Theta` | rotation of the frame |
+| `Grid_Theta` | rotation of the frame, in radians |
 | `Grid_Reflect` | the frame is mirrored along y (see Q3) |
 
 NeXus wants the **centre** of the frame as the offset, so:
@@ -65,8 +65,11 @@ end    = offset + length / 2
 Example (test file): `Grid_x0 = Grid_y0 = -12.5 µm` and the lengths are 25 µm,
 so the frame runs from -12.5 to 12.5 µm around the centre 0.
 
-A rotated frame (`Grid_Theta` not 0) gives a warning: the rotation is not
-applied.
+`Grid_Theta` is written as `scan_angle_x` in radians, as
+[MechScape](https://github.com/wc-xie/MechScape/blob/main/src/mechscape/io/jpk.py)
+and [AFM-Dashboard](https://github.com/PranavSudersan/AFM-Dashboard/blob/master/afm_read.py)
+read it; the file stores no unit. A rotated frame (`Grid_Theta` not 0) gives a
+warning: the rotation is not applied to the data.
 
 ## Image orientation
 
@@ -117,7 +120,19 @@ end of the scan.
 | `z_controller/set_point` | `Feedback_Setpoint` | in V |
 | `z_controller/K_p`, `K_i` | `Feedback_pGain`, `Feedback_iGain` | no unit |
 | `mesh_scan/scan_points_x/y` | tags `0x8046`, `0x8047` | see Q1 |
-| `mesh_scan/scan_speed_x` | `Scan Rate` | in Hz |
+| `mesh_scan/scan_speed_x` | `Scan Rate` (line rate) | tip speed `2 × Grid_uLength × line rate`, in m/s; see below |
+
+**Scan speed.** JPK defines the line rate as "1/time for both trace and
+retrace" ([NanoWizard User Manual 6.0](https://afmhelp.com/docs/manuals/nanowizard_manual-6.0c.pdf),
+p. 77), so the tip crosses the frame in half a line period:
+`scan_speed_x = 2 × Grid_uLength × line rate`. The line rate is Gwyddion's
+`Scan Rate`, `Scanrate_Frequency / Scanrate_Dutycycle`
+([`jpkscan.c`](https://github.com/christian-sahlmann/gwyddion/blob/master/modules/file/jpkscan.c)).
+In the test file: 0.3 Hz, so 15 µm/s for the 25 µm frame.
+
+**Scan time.** Not written: `NXafm` has no field for the duration of a mesh
+scan, and `scan_time_start`/`scan_time_end` of `NXspm_scan_control` give
+validation warnings. `start_time` and `end_time` give the duration.
 
 The scan header is the same under every channel, so the config reads it
 through a `/CHANNEL/` placeholder that the formatter replaces with the first
@@ -127,9 +142,12 @@ channel name.
 
 ### Q1: Which tag holds the x point count?
 
-The config reads `0x8046` as x and `0x8047` as y, by analogy with the order of
-`Grid_uLength` and `Grid_vLength`. Both test images are square, so this can't be
-checked. The NXdata axes use the image shape, so they don't depend on it.
+The config reads `0x8046` as x and `0x8047` as y, as
+[AFMReader](https://github.com/AFM-SPM/AFMReader/blob/main/AFMReader/default_config.yaml),
+[pNanoLocz](https://github.com/Heath-AFM-Lab/pNanoLocz/blob/main/src/utils/file_reader/read_jpk.py)
+and [AFM-Dashboard](https://github.com/PranavSudersan/AFM-Dashboard/blob/master/afm_read.py)
+do (`Grid_iLength`, fast). Gwyddion does not name these tags. Both test images
+are square, so this can't be checked on data. The NXdata axes use the image shape, so they don't depend on it.
 A non-square JPK image would settle it.
 
 ### Q2: Does the slow axis run downwards?

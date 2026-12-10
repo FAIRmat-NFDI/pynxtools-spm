@@ -175,8 +175,8 @@ Evidence:
 | `Motion` | `topDown` or `bottomUp`: the slow scan direction. Trace and retrace are both stored, so the fast axis has no sign. |
 | `Grid_x0`, `Grid_y0` | **lower-left corner** of the scan frame; shifted to the centre, `offset = corner + length / 2`; [evidence](#jpk-jpk-corner-vendor-file-content). |
 | `Grid_uLength`, `Grid_vLength` | width and height of the scan frame. |
-| `0x8046`, `0x8047` | pixels per line and number of lines; the x/y order is assumed. |
-| `Grid_Theta` | rotation of the scan frame; not applied, warning when not 0. |
+| `0x8046`, `0x8047` | pixels per line and number of lines; x/y as AFMReader, pNanoLocz and AFM-Dashboard read them, not checked on data. |
+| `Grid_Theta` | rotation of the scan frame, written as `scan_angle_x` in rad (as MechScape and AFM-Dashboard read it); not applied, warning when not 0. |
 | `Grid_Reflect` | frame mirrored along y; assumed to run downwards from `Grid_y0`, warning when set. |
 
 The file stores the bottom row first. gwyddionpy turns it upside down, so the

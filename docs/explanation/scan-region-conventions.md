@@ -128,7 +128,7 @@ is decided and what it leaves unrecorded. Click a flavour to open it.
 | [Bruker NanoScope](scan-region/bruker-spm.md) | `.spm` | `\X Offset`, `\Y Offset` | `\Scan Size`, `\Aspect Ratio` | `\Samps/line`, `\Lines` | `\Frame direction` | In the value, e.g. `20000 nm` | `\Rotate Ang.` |
 | [Bruker SPMLab](scan-region/bruker-flt.md) | `.FLT` | `OffsetX`, `OffsetY` | `ScanRangeX`, `ScanRangeY` | `ResolutionX`, `ResolutionY` | `ScanDirection` | Suffix of the value, e.g. `1.0000 µm` | `Rotation` |
 | [Omicron / RHK](scan-region/omicron-sm4.md) | `.sm4` | `RHK_Xoffset`, `RHK_Yoffset` | not stored | `RHK_Xsize`, `RHK_Ysize` | sign of `RHK_Yscale` | `RHK_X/@unit`, `RHK_Y/@unit` | `RHK_Angle` |
-| [JPK](scan-region/jpk.md) | `.jpk` | `Grid_x0`, `Grid_y0` (corner) | `Grid_uLength`, `Grid_vLength` | tags `0x8046`, `0x8047` | `Motion` | Not stored; SI metres assumed | `Grid_Theta`, not stored |
+| [JPK](scan-region/jpk.md) | `.jpk` | `Grid_x0`, `Grid_y0` (corner) | `Grid_uLength`, `Grid_vLength` | tags `0x8046`, `0x8047` | `Motion` | Not stored; SI metres assumed | `Grid_Theta`, in rad |
 | [No raster](#no-raster-nanonis-dat-sts-and-bruker-spmtxt) | `.dat`, `.spm.txt` | — | — | — | — | — | — |
 
 ### No raster: Nanonis `.dat` STS and Bruker `.spm.txt`
@@ -163,6 +163,8 @@ Neither flavour rasters an area, so neither writes a 2D scan region or
 | Offset is the centre | Bruker `.FLT` | Empirical test | [Measurement](scan-region/bruker-flt.md#evidence) |
 | `Grid_x0`, `Grid_y0` is the lower-left corner | JPK `.jpk` | Vendor file content | The recorded tip start position is the bottom-left pixel; see the [evidence](scan-region/jpk.md#evidence) |
 | `Motion: topDown` is a downward slow axis | JPK `.jpk` | None | The tag name only; see [open questions](scan-region/jpk.md#open-questions) |
+| Tag `0x8046` is the x pixel count | JPK `.jpk` | Third-party readers | [AFMReader](https://github.com/AFM-SPM/AFMReader/blob/main/AFMReader/default_config.yaml){:target="_blank" rel="noopener"}, [pNanoLocz](https://github.com/Heath-AFM-Lab/pNanoLocz/blob/main/src/utils/file_reader/read_jpk.py){:target="_blank" rel="noopener"}, [AFM-Dashboard](https://github.com/PranavSudersan/AFM-Dashboard/blob/master/afm_read.py){:target="_blank" rel="noopener"} |
+| `Grid_Theta` is in radians | JPK `.jpk` | Third-party readers | [MechScape](https://github.com/wc-xie/MechScape/blob/main/src/mechscape/io/jpk.py){:target="_blank" rel="noopener"}, [AFM-Dashboard](https://github.com/PranavSudersan/AFM-Dashboard/blob/master/afm_read.py){:target="_blank" rel="noopener"} |
 | Pitch is `\|scale\|`, range is `N × \|scale\|` | Omicron `.sm4` | Third-party readers | [Gwyddion `rhk-sm4.c`](https://sourceforge.net/p/gwyddion/code/HEAD/tree/trunk/gwyddion/modules/file/rhk-sm4.c); [MATLAB `sm4reader`](https://www.mathworks.com/matlabcentral/fileexchange/62561-sm4reader-fileid) |
 | Sign of `RHK_Yscale` is the slow direction | Omicron `.sm4` | Third-party reader | [Gwyddion forum](https://sourceforge.net/p/gwyddion/discussion/fileformats/thread/3377ed98fa/) |
 | Row order and image flips | All image flavours | Third-party reader | Gwyddion import modules, verified against every test file |
@@ -210,6 +212,7 @@ should change.
 | [Nanonis `SCAN_OFFSET` is the centre](scan-region/nanonis-sxm.md) | The SPECS TCP Protocol Document, if it says otherwise |
 | [JPK `Grid_x0` is the lower-left corner](scan-region/jpk.md) | A JPK document on the `Grid_*` tags, a file whose tip start position is not next to (`Grid_x0`, `Grid_y0`), or scans of one area that the corner reading misplaces |
 | [JPK `0x8046` is the x point count](scan-region/jpk.md#open-questions) | A non-square JPK image |
+| [JPK `Grid_Theta` is in radians](scan-region/jpk.md#open-questions) | A file scanned at a known angle other than 0 |
 | [JPK `Motion: topDown` runs downwards](scan-region/jpk.md#open-questions) | A JPK manual page on `Motion`, or a file saved with `bottomUp` |
 | [A reflected JPK grid runs downwards](scan-region/jpk.md#open-questions) | A file with `Grid_Reflect` set |
 

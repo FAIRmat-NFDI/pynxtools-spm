@@ -66,6 +66,15 @@ The ELN file must set `experiment_technique: AFM`.
     `error_signal_trace`, `error_signal_retrace`, `cafm_current_trace` and
     `cafm_current_retrace`.
 
+!!! note "Scan speed and scan angle"
+    `scan_speed_x` is the tip speed along a line, `2 × Grid_uLength × line rate`. JPK
+    defines the line rate as "1/time for both trace and retrace"
+    ([NanoWizard User Manual 6.0](https://afmhelp.com/docs/manuals/nanowizard_manual-6.0c.pdf){:target="_blank" rel="noopener"},
+    p. 77). The line rate is Gwyddion's "Scan Rate", `Scanrate_Frequency / Scanrate_Dutycycle`
+    (0.3 Hz in the test file, so 15 µm/s for a 25 µm frame). `scan_angle_x` comes from
+    `Grid_Theta`, in radians. The scan time is not written, because `NXafm` has no field for
+    the duration of a mesh scan; `start_time` and `end_time` give it.
+
 !!! note "Calibration slots"
     Each channel stores raw integers and a list of *calibration slots*. A slot turns the raw
     values into one unit: `value = raw * multiplier + offset`. The image is written in the
