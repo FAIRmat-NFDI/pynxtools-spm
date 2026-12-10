@@ -1,0 +1,25 @@
+Instrument:
+  hardware:
+    model: NanoWizard 3
+    model/@version:
+    name: NanoWizard 3
+    vendor: Bruker JPK
+  software:
+    model: 6.4.22
+    model/@version: 6.4.22
+    name: JPK SPM
+    vendor: jpk
+Sample:
+  description: <sample description>
+  name: <sample name>
+User:
+  email:
+    - <user email>
+  name:
+    - <user name>
+default: height_trace
+definition: NXafm
+experiment_description: <experiment description>
+experiment_technique: AFM
+scan_mode: contact mode
+timezone: Europe/Berlin
