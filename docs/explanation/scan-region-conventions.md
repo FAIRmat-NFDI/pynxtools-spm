@@ -161,7 +161,7 @@ Neither flavour rasters an area, so neither writes a 2D scan region or
 | Offset is the centre | Omicron `.sm4` | Vendor manual + empirical test | [RHK R9 User Manual](https://www.manualslib.com/manual/2808818/Rhk-Technology-R9.html?page=195), p. 195, and the [measurement](scan-region/omicron-sm4.md#evidence) |
 | Offset is the centre | Nanonis `.sxm` | Vendor file content + third-party readers | `:Scan>Scanfield:` in the files; [Gwyddion `nanonis.c`](https://sourceforge.net/p/gwyddion/code/HEAD/tree/trunk/gwyddion/modules/file/nanonis.c) |
 | Offset is the centre | Bruker `.FLT` | Empirical test | [Measurement](scan-region/bruker-flt.md#evidence) |
-| `Grid_x0`, `Grid_y0` is the lower-left corner | JPK `.jpk` | Third-party reader | [Gwyddion `jpk.h`](https://github.com/christian-sahlmann/gwyddion/blob/master/modules/file/jpk.h), [`jpkscan.c`](https://github.com/christian-sahlmann/gwyddion/blob/master/modules/file/jpkscan.c) |
+| `Grid_x0`, `Grid_y0` is the lower-left corner | JPK `.jpk` | Vendor file content | The recorded tip start position is the bottom-left pixel; see the [evidence](scan-region/jpk.md#evidence) |
 | `Motion: topDown` is a downward slow axis | JPK `.jpk` | None | The tag name only; see [open questions](scan-region/jpk.md#open-questions) |
 | Pitch is `\|scale\|`, range is `N × \|scale\|` | Omicron `.sm4` | Third-party readers | [Gwyddion `rhk-sm4.c`](https://sourceforge.net/p/gwyddion/code/HEAD/tree/trunk/gwyddion/modules/file/rhk-sm4.c); [MATLAB `sm4reader`](https://www.mathworks.com/matlabcentral/fileexchange/62561-sm4reader-fileid) |
 | Sign of `RHK_Yscale` is the slow direction | Omicron `.sm4` | Third-party reader | [Gwyddion forum](https://sourceforge.net/p/gwyddion/discussion/fileformats/thread/3377ed98fa/) |
@@ -208,7 +208,7 @@ should change.
 | The [`.sm4` range is `N × \|scale\|`](scan-region/omicron-sm4.md) | The RHK "SM4 Data File Format" document, or a calibration grating measured against the written range |
 | The [`.sm4` fast axis has no recorded direction](scan-region/omicron-sm4.md) | A field in the page header, or the RHK format document, that gives it |
 | [Nanonis `SCAN_OFFSET` is the centre](scan-region/nanonis-sxm.md) | The SPECS TCP Protocol Document, if it says otherwise |
-| [JPK `Grid_x0` is the lower-left corner](scan-region/jpk.md) | A JPK document on the `Grid_*` tags, or scans of one area that the corner reading misplaces |
+| [JPK `Grid_x0` is the lower-left corner](scan-region/jpk.md) | A JPK document on the `Grid_*` tags, a file whose tip start position is not next to (`Grid_x0`, `Grid_y0`), or scans of one area that the corner reading misplaces |
 | [JPK `0x8046` is the x point count](scan-region/jpk.md#open-questions) | A non-square JPK image |
 | [JPK `Motion: topDown` runs downwards](scan-region/jpk.md#open-questions) | A JPK manual page on `Motion`, or a file saved with `bottomUp` |
 | [A reflected JPK grid runs downwards](scan-region/jpk.md#open-questions) | A file with `Grid_Reflect` set |

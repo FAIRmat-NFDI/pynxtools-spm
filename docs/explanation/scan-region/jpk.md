@@ -49,8 +49,17 @@ any other value a bare `Y` with a warning.
 ## Evidence
 
 No JPK document defining the `Grid_*` tags was found. The corner reading is
-graded **third-party reader**: Gwyddion reads `Grid_x0`, `Grid_y0` as the
-origin of the image.
+graded **vendor file content**: the file also records where the tip started
+the scan, and that point is the bottom-left pixel of the frame.
+
+| Key | Value in the test file | Compared with the grid |
+|---|---|---|
+| `xy-scanner.tip-scanner.start-position.x` | -12.500 µm | `Grid_x0`, the left edge |
+| `xy-scanner.tip-scanner.start-position.y` | -12.451 µm | `Grid_y0` + 48.8 nm, half a pixel (25 µm / 256 / 2) |
+
+If `Grid_x0`, `Grid_y0` were the centre, the tip would start in the middle of
+the frame. Gwyddion only stores `Grid_x0`, `Grid_y0` as metadata named
+"Origin X" and "Origin Y"; it does not place the image with them.
 
 ## Open questions
 

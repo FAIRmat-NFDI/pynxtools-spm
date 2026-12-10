@@ -173,7 +173,7 @@ Evidence:
 | TIFF tag (page 0) | Meaning |
 |---|---|
 | `Motion` | `topDown` or `bottomUp`: the slow scan direction. Trace and retrace are both stored, so the fast axis has no sign. |
-| `Grid_x0`, `Grid_y0` | **lower-left corner** of the scan frame; shifted to the centre, `offset = corner + length / 2`; [evidence](#jpk-jpk-corner-third-party-reader). |
+| `Grid_x0`, `Grid_y0` | **lower-left corner** of the scan frame; shifted to the centre, `offset = corner + length / 2`; [evidence](#jpk-jpk-corner-vendor-file-content). |
 | `Grid_uLength`, `Grid_vLength` | width and height of the scan frame. |
 | `0x8046`, `0x8047` | pixels per line and number of lines; the x/y order is assumed. |
 | `Grid_Theta` | rotation of the scan frame; not applied, warning when not 0. |
@@ -269,7 +269,7 @@ columns only, as the table states.
 | Omicron `.sm4` | `RHK_Xoffset`, `RHK_Yoffset` | none; `RHK_Xsize × \|RHK_Xscale\|` | centre | vendor manual, empirical test on vendor data |
 | Bruker NanoScope `.spm` | `\X Offset`, `\Y Offset` | `\Scan Size` (x), `\Scan Size` / `\Aspect Ratio` (y) | centre | vendor manual |
 | Bruker SPMLab `.FLT` | `OffsetX`, `OffsetY` | `ScanRangeX`, `ScanRangeY` | centre | empirical test on vendor data |
-| JPK `.jpk` | `Grid_x0`, `Grid_y0` | `Grid_uLength`, `Grid_vLength` | lower-left corner | third-party reader |
+| JPK `.jpk` | `Grid_x0`, `Grid_y0` | `Grid_uLength`, `Grid_vLength` | lower-left corner | vendor file content |
 | Nanonis `.dat` STS | `Bias>Offset (V)` | none | bias sweep, no lateral frame | start and end read from `Bias Spectroscopy>Sweep Start (V)`, `>Sweep End (V)` |
 | Bruker `.spm.txt` | `\X Offset`, `\Y Offset` | none | force ramp, no lateral frame | not applicable |
 
@@ -377,14 +377,21 @@ Other sources:
 - Not found: an SPMLab, ThermoMicroscopes or Veeco/Bruker Innova document
   defining `OffsetX`.
 
-#### JPK `.jpk`: corner, third-party reader
+#### JPK `.jpk`: corner, vendor file content
 
-No JPK document defining the `Grid_*` tags was found. Gwyddion reads
-`Grid_x0`, `Grid_y0` as the origin of the image, and the file stores the row
-at that origin first; with the flip above this is the lower-left corner.
+No JPK document defining the `Grid_*` tags was found. The file records where
+the tip started the scan, and that point is the bottom-left pixel of the frame:
 
-- Gwyddion `modules/file/jpk.h` (tag names) and `modules/file/jpkscan.c`
-  (origin and row order).
+| Key (`Scan properties`) | Value | Compared with the grid |
+|---|---|---|
+| `xy-scanner-position-map.xy-scanner.tip-scanner.start-position.x` | -12.500 µm | `Grid_x0`, the left edge |
+| `xy-scanner-position-map.xy-scanner.tip-scanner.start-position.y` | -12.451 µm | `Grid_y0` + 48.8 nm, half a pixel (25 µm / 256 / 2) |
+
+A centre reading would put the tip start in the middle of the frame.
+
+- Gwyddion `modules/file/jpkscan.c` only stores `Grid_x0`, `Grid_y0` as
+  metadata ("Origin X", "Origin Y") and does not place the image with them;
+  it gives the tag names, not their meaning.
   <https://github.com/christian-sahlmann/gwyddion/blob/master/modules/file/jpkscan.c>
 - In the test file `Grid_x0 = Grid_y0 = -12.5 µm` and both lengths are
   25 µm, so the corner reading gives a frame centred on the scanner origin.
