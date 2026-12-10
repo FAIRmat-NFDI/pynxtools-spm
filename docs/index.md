@@ -40,6 +40,7 @@ Data from __Scanning Probe Microscopy (SPM)__ techniques such as __Scanning Tunn
     - [Omicron-RHK/sm4](explanation/scan-region/omicron-sm4.md)
     - [Bruker-NanoScope](explanation/scan-region/bruker-spm.md)
     - [Bruker-SPMLab](explanation/scan-region/bruker-flt.md)
+    - [JPK](explanation/scan-region/jpk.md)
 
 </div>
 <div markdown="block">
@@ -50,6 +51,7 @@ Data from __Scanning Probe Microscopy (SPM)__ techniques such as __Scanning Tunn
 - [Data from Nanonis instruments](reference/nanonis.md)
 - [Data from Omicron instruments](reference/omicron.md)
 - [Data from Bruker instruments](reference/bruker.md)
+- [Data from JPK instruments](reference/jpk.md)
 - Define [NOMAD](https://nomad-lab.eu/nomad-lab/) [ELN schema](https://nomad-lab.eu/prod/v1/staging/docs/howto/customization/elns.html#schemas-for-elns)
 - [NOMAD Glossary](https://nomad-lab.eu/prod/v1/staging/docs/reference/glossary.html)
 - [NeXus Format](https://www.nexusformat.org/)
@@ -57,7 +59,7 @@ Data from __Scanning Probe Microscopy (SPM)__ techniques such as __Scanning Tunn
 - [NeXus-FAIRmat](https://fairmat-nfdi.github.io/nexus_definitions/index.html)
 - [Supported vendor files and formats](explanation/reader-orchestra.md#supported-vendor-files-and-formats)
 - [nanonispy for reading Nanonis files (e.g., `.sxm`)](https://github.com/underchemist/nanonispy)
-- [gwyddionpy for reading Omicron (`.sm4`), Bruker `SPMLab` (`.flt`) and `NanoScope` (`.spm`) files](https://pypi.org/project/gwyddionpy/)
+- [gwyddionpy for reading Omicron (`.sm4`), Bruker `SPMLab` (`.flt`), `NanoScope` (`.spm`) and JPK (`.jpk`) files](https://pypi.org/project/gwyddionpy/)
 - [Scanning Probe Microscopy (SPM) Application Definitions](https://fairmat-nfdi.github.io/nexus_definitions/classes/contributed_definitions/spm-structure.html#spm-structure)
 
 </div>

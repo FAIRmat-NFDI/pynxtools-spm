@@ -24,11 +24,13 @@ nav:
           - explanation/scan-region/bruker-spm.md
           - explanation/scan-region/bruker-flt.md
           - explanation/scan-region/omicron-sm4.md
+          - explanation/scan-region/jpk.md
   - Reference:
       - reference/standalone-usages.md
       - reference/nanonis.md
       - reference/omicron.md
       - reference/bruker.md
+      - reference/jpk.md
 plugins:
   - search
   - mermaid2

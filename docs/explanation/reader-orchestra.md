@@ -46,8 +46,9 @@ Readers support the following vendor files and formats. The version column refer
 | `AFM` | [Bruker](../reference/bruker.md) | Bruker `SPMLab` (read with [gwyddionpy](https://pypi.org/project/gwyddionpy/)) | `1.00` | `.flt`, written by the instrument as `.FLT` |
 | `AFM` | [Bruker](../reference/bruker.md) | Bruker `NanoScope` (read with [gwyddionpy](https://pypi.org/project/gwyddionpy/)) | `9.x` (Dimension Icon) | `.spm` |
 | `AFM (force curve)` | [Bruker](../reference/bruker.md) | Bruker `NanoScope` ASCII export | `9.x` (Dimension Icon) | `.spm.txt` |
+| `AFM` | [JPK](../reference/jpk.md) | JPK SPM software (read with [gwyddionpy](https://pypi.org/project/gwyddionpy/)) | `6.4.22`, `6.1.176` (NanoWizard 3) | `.jpk` |
 
-Each vendor has its own reference page with the supported formats, the default config file, and a runnable conversion command: [Nanonis](../reference/nanonis.md), [Omicron](../reference/omicron.md), and [Bruker](../reference/bruker.md).
+Each vendor has its own reference page with the supported formats, the default config file, and a runnable conversion command: [Nanonis](../reference/nanonis.md), [Omicron](../reference/omicron.md), [Bruker](../reference/bruker.md), and [JPK](../reference/jpk.md).
 
 The version of a Bruker FLT file is stated in the `[Data Version]` section at the beginning of the file header (`Program=SPMLab` and `Version=1.00`), while the Nanonis generic version denotes the generation of the Nanonis control software, not the `:NANONIS_VERSION:` entry of the file header. The reader compares file extensions case-insensitively, so both `.flt` and `.FLT` are accepted.
 
@@ -65,6 +66,9 @@ The version of a Bruker `NanoScope` file is stated by the `\Version` key at the 
 
 !!! note "A `.spm.txt` file holds one force curve"
     The NanoScope ASCII export stores the extend (`_Ex`) and retract (`_Rt`) halves of a single force ramp as tab-separated columns behind a quoted `"\Key: value"` header. It needs no external reader, and it is curated into a `point_force_scan` group instead of the `mesh_scan` group used for images.
+
+!!! note "One `.jpk` file holds many channels"
+    A JPK `.jpk` image file is a TIFF file. Page 0 holds the scan settings, and every further page holds one channel in one scan direction (e.g. `Height` and `Height (retrace)`). One `.jpk` file is converted into one NeXus file with several `NXdata` groups. `pynxtools-spm` reads the images via [gwyddionpy](https://pypi.org/project/gwyddionpy/) and the JPK settings via [tifffile](https://pypi.org/project/tifffile/). JPK force files (`.jpk-force`, `.jpk-force-map`, `.jpk-qi-data`) are not supported.
 
 ### __Input files__
 The readers mainly need three input files to transform the data into the `NXsts`, `NXstm`, and `NXafm` application definitions for `STS`, `STM`, and `AFM` techniques, respectively. The three input files are - 
@@ -117,6 +121,12 @@ The config file is a `json` file which maps between the data model (unstructured
     <div class="scrollable">
     ```json
     --8<-- "included_file_content/bruker_txt_afm/config.json"
+    ```
+    </div>
+=== "Config File JPK (AFM, .jpk)"
+    <div class="scrollable">
+    ```json
+    --8<-- "included_file_content/jpk_afm/config.json"
     ```
     </div>
 
@@ -179,5 +189,11 @@ The ELN YAML file is a human created ELN and can be used to run reader in Jupyte
     <div class="scrollable">
     ```yaml
     --8<-- "included_file_content/bruker_txt_afm/eln_data.yaml"
+    ```
+    </div>
+=== "Eln YAML File (AFM, JPK .jpk)"
+    <div class="scrollable">
+    ```yaml
+    --8<-- "included_file_content/jpk_afm/eln_data.yaml"
     ```
     </div>
