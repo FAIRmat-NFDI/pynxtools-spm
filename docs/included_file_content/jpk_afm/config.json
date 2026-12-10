@@ -1,0 +1,271 @@
+{
+  "ENTRY[entry]": {
+    "@default": {
+      "raw_path": "@default:height_trace"
+    },
+    "start_time": {
+      "#note": "Handled in function _set_start_end_time. JPK writes 'YYYY-MM-DD hh:mm:ss.fff <zone abbreviation>', e.g. '2024-07-26 17:06:47.452 CEST'.",
+      "raw_path": "/CHANNEL/header/Scan/StartDate"
+    },
+    "end_time": {
+      "#note": "Handled in function _set_start_end_time. Same format as start_time.",
+      "raw_path": "/CHANNEL/header/Scan/EndDate"
+    },
+    "scan_mode": {
+      "raw_path": "/CHANNEL/header/Scan/Feedback_Mode"
+    },
+    "scan_type": "",
+    "identifier_experiment": {
+      "#note": "Handled in function _set_identifier_experiment, which keeps the number-like ID as text.",
+      "raw_path": "/CHANNEL/header/Scan/UniqueID"
+    },
+    "experiment_description": "",
+    "INSTRUMENT[instrument]": {
+      "height_piezo_sensor": {
+        "SPM_POSITIONER[spm_positioner]": {
+          "z_controller": {
+            "K_p": {
+              "raw_path": "/CHANNEL/header/Scan/Feedback_pGain"
+            },
+            "K_i": {
+              "raw_path": "/CHANNEL/header/Scan/Feedback_iGain"
+            },
+            "set_point": {
+              "raw_path": "/CHANNEL/header/Scan/Feedback_Setpoint",
+              "@units": "@default:V"
+            },
+            "controller_label": {
+              "raw_path": "@default:z_controller"
+            }
+          }
+        }
+      },
+      "SCAN_ENVIRONMENT[scan_environment]": {
+        "SPM_SCAN_CONTROL[spm_scan_control]": {
+          "scanTAG[scan_name]": {
+            "raw_path": "/file_name"
+          },
+          "scan_region": {
+            "scan_angleN[scan_angle_n]": "",
+            "scan_rangeN[scan_range_n]": [
+              {
+                "x": {
+                  "#note": "Derived in function 'construct_scan_region_grp'.",
+                  "raw_path": "/CHANNEL/header/Scan/Grid_uLength",
+                  "@units": "@default:m"
+                }
+              },
+              {
+                "y": {
+                  "#note": "Derived in function 'construct_scan_region_grp'.",
+                  "raw_path": "/CHANNEL/header/Scan/Grid_vLength",
+                  "@units": "@default:m"
+                }
+              }
+            ],
+            "scan_offset_valueN[scan_offset_value_n]": [
+              {
+                "x": {
+                  "#note": "Derived in function 'construct_scan_region_grp'. Grid_x0 is the start corner: offset = Grid_x0 + Grid_uLength/2.",
+                  "raw_path": "/CHANNEL/header/Scan/Grid_x0",
+                  "@units": "@default:m"
+                }
+              },
+              {
+                "y": {
+                  "#note": "Derived in function 'construct_scan_region_grp'. Grid_y0 is the start corner: offset = Grid_y0 + Grid_vLength/2.",
+                  "raw_path": "/CHANNEL/header/Scan/Grid_y0",
+                  "@units": "@default:m"
+                }
+              }
+            ],
+            "scan_startN[scan_start_n]": {
+              "#note": "Derived in function 'construct_scan_region_grp'.",
+              "raw_path": "",
+              "@units": ""
+            },
+            "scan_endN[scan_end_n]": {
+              "#note": "Derived in function 'construct_scan_region_grp'.",
+              "raw_path": "",
+              "@units": ""
+            }
+          },
+          "meshSCAN[mesh_scan]": {
+            "scan_pointsN[scan_points_n]": [
+              {
+                "x": {
+                  "raw_path": "/CHANNEL/header/Scan/0x8046"
+                }
+              },
+              {
+                "y": {
+                  "raw_path": "/CHANNEL/header/Scan/0x8047"
+                }
+              }
+            ],
+            "scan_speedN[scan_speed_n]": [
+              {
+                "x": {
+                  "raw_path": "/CHANNEL/meta/Scan Rate",
+                  "@units": "/CHANNEL/meta/Scan Rate/@unit"
+                }
+              }
+            ],
+            "scan_time": ""
+          },
+          "scan_type": {
+            "raw_path": "@default:mesh"
+          },
+          "scan_control_type": {
+            "raw_path": "@default:continuous"
+          }
+        }
+      }
+    },
+    "DATA[data]": [
+      {
+        "data": {
+          "name": "height",
+          "raw_path": "/Height/data",
+          "@units": "/Height/data/@unit"
+        },
+        "title": {
+          "raw_path": "@default:Height (trace)"
+        },
+        "grp_name": "height_trace"
+      },
+      {
+        "data": {
+          "name": "height",
+          "raw_path": "/Height (retrace)/data",
+          "@units": "/Height (retrace)/data/@unit"
+        },
+        "title": {
+          "raw_path": "@default:Height (retrace)"
+        },
+        "grp_name": "height_retrace"
+      },
+      {
+        "data": {
+          "name": "height_measured",
+          "raw_path": "/Height (measured)/data",
+          "@units": "/Height (measured)/data/@unit"
+        },
+        "title": {
+          "raw_path": "@default:Height (measured) (trace)"
+        },
+        "grp_name": "height_measured_trace"
+      },
+      {
+        "data": {
+          "name": "height_measured",
+          "raw_path": "/Height (measured) (retrace)/data",
+          "@units": "/Height (measured) (retrace)/data/@unit"
+        },
+        "title": {
+          "raw_path": "@default:Height (measured) (retrace)"
+        },
+        "grp_name": "height_measured_retrace"
+      },
+      {
+        "data": {
+          "name": "vertical_deflection",
+          "raw_path": "/Vertical Deflection/data",
+          "@units": "/Vertical Deflection/data/@unit"
+        },
+        "title": {
+          "raw_path": "@default:Vertical Deflection (trace)"
+        },
+        "grp_name": "vertical_deflection_trace"
+      },
+      {
+        "data": {
+          "name": "vertical_deflection",
+          "raw_path": "/Vertical Deflection (retrace)/data",
+          "@units": "/Vertical Deflection (retrace)/data/@unit"
+        },
+        "title": {
+          "raw_path": "@default:Vertical Deflection (retrace)"
+        },
+        "grp_name": "vertical_deflection_retrace"
+      },
+      {
+        "data": {
+          "name": "lateral_deflection",
+          "raw_path": "/Lateral Deflection/data",
+          "@units": "/Lateral Deflection/data/@unit"
+        },
+        "title": {
+          "raw_path": "@default:Lateral Deflection (trace)"
+        },
+        "grp_name": "lateral_deflection_trace"
+      },
+      {
+        "data": {
+          "name": "lateral_deflection",
+          "raw_path": "/Lateral Deflection (retrace)/data",
+          "@units": "/Lateral Deflection (retrace)/data/@unit"
+        },
+        "title": {
+          "raw_path": "@default:Lateral Deflection (retrace)"
+        },
+        "grp_name": "lateral_deflection_retrace"
+      },
+      {
+        "data": {
+          "name": "error_signal",
+          "raw_path": "/Error Signal/data",
+          "@units": "/Error Signal/data/@unit"
+        },
+        "title": {
+          "raw_path": "@default:Error Signal (trace)"
+        },
+        "grp_name": "error_signal_trace"
+      },
+      {
+        "data": {
+          "name": "error_signal",
+          "raw_path": "/Error Signal (retrace)/data",
+          "@units": "/Error Signal (retrace)/data/@unit"
+        },
+        "title": {
+          "raw_path": "@default:Error Signal (retrace)"
+        },
+        "grp_name": "error_signal_retrace"
+      },
+      {
+        "data": {
+          "name": "cafm_current",
+          "raw_path": "/CAFM Current/data",
+          "@units": "/CAFM Current/data/@unit"
+        },
+        "title": {
+          "raw_path": "@default:CAFM Current (trace)"
+        },
+        "grp_name": "cafm_current_trace"
+      },
+      {
+        "data": {
+          "name": "cafm_current",
+          "raw_path": "/CAFM Current (retrace)/data",
+          "@units": "/CAFM Current (retrace)/data/@unit"
+        },
+        "title": {
+          "raw_path": "@default:CAFM Current (retrace)"
+        },
+        "grp_name": "cafm_current_retrace"
+      }
+    ],
+    "SAMPLE[sample]": {
+      "name": ""
+    },
+    "USER[user]": {
+      "address": "",
+      "affiliation": "",
+      "email": "",
+      "name": "",
+      "orcid": "",
+      "telephone_number": ""
+    }
+  }
+}

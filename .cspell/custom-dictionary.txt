@@ -181,3 +181,5 @@ Scanline
 Scanrate
 Tipsaver
 topdown
+cafm
+jpkscan
