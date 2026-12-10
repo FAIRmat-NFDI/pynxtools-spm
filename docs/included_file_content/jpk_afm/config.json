@@ -46,7 +46,14 @@
             "raw_path": "/file_name"
           },
           "scan_region": {
-            "scan_angleN[scan_angle_n]": "",
+            "scan_angleN[scan_angle_n]": [
+              {
+                "x": {
+                  "raw_path": "/CHANNEL/header/Scan/Grid_Theta",
+                  "@units": "@default:rad"
+                }
+              }
+            ],
             "scan_rangeN[scan_range_n]": [
               {
                 "x": {
@@ -106,6 +113,7 @@
             "scan_speedN[scan_speed_n]": [
               {
                 "x": {
+                  "#note": "Derived in function 'construct_scan_pattern_grp': tip speed = 2 x Grid_uLength x line rate. The line rate is Gwyddion's 'Scan Rate' (Scanrate_Frequency / Scanrate_Dutycycle).",
                   "raw_path": "/CHANNEL/meta/Scan Rate",
                   "@units": "/CHANNEL/meta/Scan Rate/@unit"
                 }

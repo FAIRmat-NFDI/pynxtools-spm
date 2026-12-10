@@ -329,13 +329,13 @@ class JpkJpkAFM(JpkBase):
         parent_path: str,
         group_name: str = "meshSCAN[mesh_scan]",
     ):
-        """Write the point counts, step sizes and 'independent_scan_axes'.
+        """Write the point counts, step sizes, scan speed and 'independent_scan_axes'.
 
         The file stores trace and retrace, so the fast axis has no single
         direction ('X'). The slow axis comes from the 'Motion' tag ('topDown'
         -> '-Y'). This is open: the recorded tip start position is the
         bottom row, which points upwards. Tags 0x8046/0x8047 are taken as
-        x/y; both test images are square, so this is unchecked.
+        x/y, as AFMReader, pNanoLocz and AFM-Dashboard read them.
         """
         points = self._read_xy_fields(partial_conf_dict, "scan_pointsN[scan_points_n]")
         if not points:
@@ -372,9 +372,41 @@ class JpkJpkAFM(JpkBase):
                 self.scan_control, f"{axis}_range_unit"
             )
 
+        self._put_scan_speed_in_template(partial_conf_dict, parent_path, group_name)
         self.put_scan_pattern_field_in_template(
             parent_path=parent_path, group_name=group_name
         )
+
+    def _put_scan_speed_in_template(
+        self, partial_conf_dict: dict, parent_path: str, group_name: str
+    ):
+        """Write the tip speed along the fast axis, 'scan_speed_x'.
+
+        JPK's line rate is "1/time for both trace and retrace", so the tip
+        covers the frame width in half a line period:
+        speed = 2 x 'Grid_uLength' x line rate (NanoWizard User Manual 6.0,
+        p. 77, https://afmhelp.com/docs/manuals/nanowizard_manual-6.0c.pdf).
+        """
+        line_rates = self._read_xy_fields(
+            partial_conf_dict, "scan_speedN[scan_speed_n]"
+        )
+        if "x" not in line_rates:
+            return
+        line_rate, rate_unit = line_rates["x"]
+        scan_range = self.scan_control.x_range
+        range_unit = self.scan_control.x_range_unit
+        if scan_range is None or not isinstance(line_rate, (int, float)):
+            return
+        if rate_unit not in ("Hz", "1/s"):
+            pynx_logger.warning(
+                "The JPK line rate has the unit %r instead of 'Hz', so "
+                "'scan_speed_x' is not written.",
+                rate_unit,
+            )
+            return
+        speed_key = f"{parent_path}/{group_name}/scan_speedN[scan_speed_x]"
+        self.template[speed_key] = 2 * scan_range * line_rate
+        self.template[f"{speed_key}/@units"] = f"{range_unit}/s"
 
     # ------------------------------------------------------------------
     # NXdata axes
