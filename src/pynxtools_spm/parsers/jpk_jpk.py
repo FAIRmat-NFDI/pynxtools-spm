@@ -217,7 +217,8 @@ class JpkJpk(SPMBase):
         sections keyed by the gwyddionpy channel name.
         """
         with tifffile.TiffFile(self.file_path) as tiff:
-            pages = list(tiff.pages)
+            # Every page is a TiffPage by default; the check narrows the type.
+            pages = [p for p in tiff.pages if isinstance(p, tifffile.TiffPage)]
             scan_header = self._scan_sections(pages[0].tags)
             channel_headers: dict[str, dict[str, Any]] = {}
             for page in pages[1:]:
