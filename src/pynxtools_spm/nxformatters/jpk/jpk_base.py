@@ -36,7 +36,8 @@ class JpkBase(SPMformatter):
         https://github.com/christian-sahlmann/gwyddion/blob/master/modules/file/jpkscan.c
 
         Gwyddion puts the top row at row 0 in both cases, so the flip is the
-        same for a reflected grid (Q3 in 'README.md' of this folder).
+        same for a reflected grid. No test file has 'Grid_Reflect' set, so
+        this is not checked on data.
 
         ``is_forward`` is not used: the retrace image is stored in the same x
         order as the trace image, so it needs no lateral flip.

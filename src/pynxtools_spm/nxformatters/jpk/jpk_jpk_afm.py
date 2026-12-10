@@ -278,8 +278,8 @@ class JpkJpkAFM(JpkBase):
         frame, so the offset (the frame centre) is corner + length/2. In one of our
         test files the frame then runs from -12.5 to 12.5 um. A reflected grid
         ('Grid_Reflect') is taken to run downwards from the origin, so there
-        the y offset is 'Grid_y0' - length/2 (Q3 in 'README.md' of this
-        folder). Specific to this reader.
+        the y offset is 'Grid_y0' - length/2. No test file has
+        'Grid_Reflect' set, so this is an assumption. Specific to this reader.
         """
         corners = self._read_xy_fields(
             partial_conf_dict, "scan_offset_valueN[scan_offset_value_n]"
@@ -333,8 +333,9 @@ class JpkJpkAFM(JpkBase):
 
         The file stores trace and retrace, so the fast axis has no single
         direction ('X'). The slow axis comes from the 'Motion' tag ('topDown'
-        -> '-Y'), see Q2 in 'README.md' of this folder. The x/y meaning of
-        tags 0x8046/0x8047 is Q1 there. Specific to this reader.
+        -> '-Y'). This is open: the recorded tip start position is the
+        bottom row, which points upwards. Tags 0x8046/0x8047 are taken as
+        x/y; both test images are square, so this is unchecked.
         """
         points = self._read_xy_fields(partial_conf_dict, "scan_pointsN[scan_points_n]")
         if not points:
@@ -392,7 +393,7 @@ class JpkJpkAFM(JpkBase):
 
         The config has no axis entries, because JPK stores the scan frame as
         scalars. The axes come from the scan region and the image shape, so
-        they don't depend on Q1. Could move to the base class: the Bruker FLT
+        they don't depend on the x/y order of tags 0x8046/0x8047. Could move to the base class: the Bruker FLT
         formatter has the same code.
         """
         nxdata_group = super()._nxdata_grp_from_conf_description(
