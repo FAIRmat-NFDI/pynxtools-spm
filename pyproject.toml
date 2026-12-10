@@ -28,6 +28,8 @@ dependencies = [
     "scipy",
     "hvplot",
     "gwyddionpy[converter]",
+    # Reads the private TIFF tags of JPK '.jpk' files (parsers/jpk_jpk.py).
+    "tifffile",
 ]
 
 [project.urls]
