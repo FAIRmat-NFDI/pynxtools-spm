@@ -6,7 +6,7 @@
 ![](https://img.shields.io/pypi/l/pynxtools-spm)
 ![](https://img.shields.io/pypi/v/pynxtools-spm)
 ![](https://coveralls.io/repos/github/FAIRmat-NFDI/pynxtools-spm/badge.svg?branch=main)
-[![DOI](https://zenodo.org/badge/759916501.svg)](https://doi.org/10.5281/zenodo.17390485)
+[![DOI](https://zenodo.org/badge/759916501.svg)](https://doi.org/10.5281/zenodo.17390484)
 
 # `pynxtools-spm`: A `pynxtools` reader for SPM data
 
@@ -65,3 +65,9 @@ Rubel Mozumder
 Create your branch from `develop` and open your pull request against `develop`. Never open a pull request against `main`: it receives only `release/*` branches.
 
 See the [development guide](https://fairmat-nfdi.github.io/pynxtools-spm/tutorials/development-guide.html).
+
+## How to cite this work
+
+Mozumder, R., Pielsticker, L., Jin, Y., Dobener, F., Ginzburg, L., Kühbach, M., Shabih, S., Haraszti, T., Palma, C.-A., Brockhauser, S., Koch, C. T., Weber, H. B. & Draxl, C. (2026). pynxtools-spm: A pynxtools plugin for SPM (Scanning Probe Microscopy) data readers. Zenodo. https://doi.org/10.5281/zenodo.17390484
+
+A BibTeX entry is available in [`docs/reference/data/pynxtools-spm-citation.bib`](docs/reference/data/pynxtools-spm-citation.bib).

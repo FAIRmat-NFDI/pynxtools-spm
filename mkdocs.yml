@@ -31,6 +31,7 @@ nav:
       - reference/omicron.md
       - reference/bruker.md
       - reference/jpk.md
+      - reference/how-to-cite.md
 plugins:
   - search
   - mermaid2
