@@ -52,6 +52,7 @@ Data from __Scanning Probe Microscopy (SPM)__ techniques such as __Scanning Tunn
 - [Data from Omicron instruments](reference/omicron.md)
 - [Data from Bruker instruments](reference/bruker.md)
 - [Data from JPK instruments](reference/jpk.md)
+- [How to cite pynxtools-spm](reference/how-to-cite.md)
 - Define [NOMAD](https://nomad-lab.eu/nomad-lab/) [ELN schema](https://nomad-lab.eu/prod/v1/staging/docs/howto/customization/elns.html#schemas-for-elns)
 - [NOMAD Glossary](https://nomad-lab.eu/prod/v1/staging/docs/reference/glossary.html)
 - [NeXus Format](https://www.nexusformat.org/)
