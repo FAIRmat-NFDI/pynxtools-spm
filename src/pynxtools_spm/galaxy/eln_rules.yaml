@@ -1,6 +1,6 @@
-# Rules for the Galaxy ELN tools (nexus_eln_builder, nexus_llm_input, nexus_eln_llm_merge):
-# https://github.com/bgruening/galaxytools/pull/2118. scan_mode values: from the NeXus definitions
-# in pynxtools (contributed_definitions/NX*.nxdl.xml); update them, and eln_instructions.md, with them.
+# Rules for the Galaxy ELN tools (nexus_eln_builder, nexus_llm_input, nexus_eln_llm_merge).
+# scan_mode values: from the NeXus definitions in pynxtools (contributed_definitions/NX*.nxdl.xml);
+# update them, and eln_instructions.md, with them.
 
 # extensions: raw file extensions (lower case). header_markers: regular expressions searched in
 # the header, read as "key: value" and "channel: <name>" lines (a text header as it is); when only

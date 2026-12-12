@@ -1,6 +1,3 @@
-ELN instructions for the LLM, read by the Galaxy nexus_eln tools
-(https://github.com/bgruening/galaxytools/pull/2118).
-
 Each "# <name>" line starts a section; this note is never sent. The tools send:
 - the detection job: "Detection";
 - the ELN job: "Common", the section of the ELN's definition (e.g. "NXstm"), then "Output".
