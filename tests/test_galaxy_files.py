@@ -53,6 +53,11 @@ def test_header_fields_are_fields_the_llm_may_write():
     assert set(RULES["header"]) <= set(RULES["fill"]) | set(RULES["replace"])
 
 
+def test_formula_never_comes_from_the_header():
+    """Header units and channel names look like formulas ("V", "I"), so a formula needs a context file."""
+    assert "Sample.Sample_component.chemical_formula" not in RULES["header"]
+
+
 def test_each_extension_names_one_technique():
     """The ELN builder takes the technique from the raw file's extension, as a last resort."""
     extensions = [
