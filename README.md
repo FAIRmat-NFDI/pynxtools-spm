@@ -6,7 +6,7 @@
 ![](https://img.shields.io/pypi/l/pynxtools-spm)
 ![](https://img.shields.io/pypi/v/pynxtools-spm)
 ![](https://coveralls.io/repos/github/FAIRmat-NFDI/pynxtools-spm/badge.svg?branch=main)
-[![DOI](https://zenodo.org/badge/759916501.svg)](https://doi.org/10.5281/zenodo.17390485)
+[![DOI](https://zenodo.org/badge/759916501.svg)](https://doi.org/10.5281/zenodo.17390484)
 
 # `pynxtools-spm`: A `pynxtools` reader for SPM data
 
@@ -25,6 +25,7 @@ This `pynxtools` plugin was generated with [`cookiecutter`](https://github.com/c
 | AFM | Bruker | Bruker `SPMLab` (read with [gwyddionpy](https://pypi.org/project/gwyddionpy/)) | `1.00` | `.flt`, written by the instrument as `.FLT` |
 | AFM | Bruker | Bruker `NanoScope` (read with [gwyddionpy](https://pypi.org/project/gwyddionpy/)) | `9.x` (Dimension Icon) | `.spm` |
 | AFM (force curve) | Bruker | Bruker `NanoScope` ASCII export | `9.x` (Dimension Icon) | `.spm.txt` |
+| AFM | JPK | JPK SPM software (read with [gwyddionpy](https://pypi.org/project/gwyddionpy/)) | `6.4.22`, `6.1.176` (NanoWizard 3) | `.jpk` |
 
 See [supported vendor files and formats](https://fairmat-nfdi.github.io/pynxtools-spm/explanation/reader-orchestra.html#supported-vendor-files-and-formats) for details, e.g. that one Bruker `SPMLab` FLT file holds a single channel of a single scan direction and is therefore converted into its own NeXus file, whereas one Bruker `NanoScope` `.spm` file holds every channel in both scan directions and yields a single NeXus file with several `NXdata` groups. The `.spm.txt` export is a force ramp (force-distance curve) rather than an image.
 
@@ -64,3 +65,9 @@ Rubel Mozumder
 Create your branch from `develop` and open your pull request against `develop`. Never open a pull request against `main`: it receives only `release/*` branches.
 
 See the [development guide](https://fairmat-nfdi.github.io/pynxtools-spm/tutorials/development-guide.html).
+
+## How to cite this work
+
+Mozumder, R., Pielsticker, L., Jin, Y., Dobener, F., Ginzburg, L., Kühbach, M., Shabih, S., Haraszti, T., Palma, C.-A., Brockhauser, S., Koch, C. T., Weber, H. B. & Draxl, C. (2026). pynxtools-spm: A pynxtools plugin for SPM (Scanning Probe Microscopy) data readers. Zenodo. https://doi.org/10.5281/zenodo.17390484
+
+A BibTeX entry is available in [`docs/reference/data/pynxtools-spm-citation.bib`](docs/reference/data/pynxtools-spm-citation.bib).

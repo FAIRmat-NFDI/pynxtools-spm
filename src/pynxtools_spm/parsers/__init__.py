@@ -29,6 +29,7 @@ from pynxtools_spm.parsers.omicron_sm4 import Sm4Omicron
 from pynxtools_spm.parsers.bruker_flt import FltBruker
 from pynxtools_spm.parsers.bruker_spm import SpmBruker
 from pynxtools_spm.parsers.bruker_txt import TxtBruker
+from pynxtools_spm.parsers.jpk_jpk import JpkJpk
 import pynxtools_spm.parsers.helpers as phs
 import logging
 from pathlib import Path, PosixPath
@@ -95,6 +96,13 @@ class SPMParser:
         "txt": {
             "bruker": {
                 "nanoscope": TxtBruker,
+            }
+        },
+        "jpk": {
+            "jpk": {
+                # 'FileFormatVersion' (tag 0x8000) of the reference file.
+                "6.4.22": JpkJpk,
+                "6.4": JpkJpk,
             }
         },
     }

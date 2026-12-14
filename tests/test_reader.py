@@ -154,6 +154,16 @@ def test_stm_reader(nxdl, reader_name, files_or_dir, tmp_path, caplog):
             "spm",
             f"{module_dir}/data/bruker/afm/txt_dflt_conf",
         ),
+        (
+            "NXafm",
+            "spm",
+            f"{module_dir}/data/jpk/afm/jpk_dflt_conf_down",
+        ),
+        (
+            "NXafm",
+            "spm",
+            f"{module_dir}/data/jpk/afm/jpk_descrb_nx_dt_down",
+        ),
     ],
 )
 def test_afm_reader(nxdl, reader_name, files_or_dir, tmp_path, caplog):

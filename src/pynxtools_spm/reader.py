@@ -77,7 +77,7 @@ class SPMReader(BaseReader):
             The template to fill, as given by the converter.
         file_paths : tuple[str]
             The input files. The type of each file is chosen by its extension:
-            the raw data file (.sxm, .dat, .sm4, .spm, .txt or .flt), the ELN
+            the raw data file (.sxm, .dat, .sm4, .spm, .txt, .flt or .jpk), the ELN
             file (.yaml or .yml, required, must define `experiment_technique`)
             and, optionally, a config file (.json).
         objects : tuple[Any], optional
@@ -114,7 +114,7 @@ class SPMReader(BaseReader):
             # writes '.FLT'.
             ext = file.rsplit(".", 1)[-1].lower()
             fl_obj: object
-            if ext in ["sxm", "dat", "sm4", "spm", "txt", "flt"]:
+            if ext in ["sxm", "dat", "sm4", "spm", "txt", "flt", "jpk"]:
                 if data_file and data_file != file:
                     raise ValueError(
                         "Only one data file per conversion is supported, "
@@ -213,6 +213,15 @@ class SPMReader(BaseReader):
                 )
 
                 formatter_obj = BrukerFltAFM(
+                    template=template,
+                    raw_file=data_file,
+                    eln_file=eln_file,
+                    config_file=config_file,
+                )
+            elif raw_file_ext == "jpk":
+                from pynxtools_spm.nxformatters.jpk.jpk_jpk_afm import JpkJpkAFM
+
+                formatter_obj = JpkJpkAFM(
                     template=template,
                     raw_file=data_file,
                     eln_file=eln_file,

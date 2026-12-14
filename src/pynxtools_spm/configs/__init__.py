@@ -39,7 +39,8 @@ def load_default_config(config_type):
     substitution happens on the config rather than through the
     'func_on_raw_key' argument of 'walk_though_config_nested_dict', because
     that callable is not forwarded to '_nxdata_grp_from_conf_description' and
-    the NXdata signal path would stay unresolved.
+    the NXdata signal path would stay unresolved. 'jpk_jpk_afm' uses the
+    same placeholder for the scan header, which every channel repeats.
     """
 
     nanonis_dat_generic_sts = os.path.join(
@@ -56,6 +57,7 @@ def load_default_config(config_type):
 
     bruker_spm_afm = os.path.join(pwd, "bruker", "bruker_spm_afm.json")
     bruker_txt_afm = os.path.join(pwd, "bruker", "bruker_txt_afm.json")
+    jpk_jpk_afm = os.path.join(pwd, "jpk", "jpk_jpk_afm.json")
     config_file = None
     if config_type == "nanonis_dat_generic_sts":
         config_file = nanonis_dat_generic_sts
@@ -71,6 +73,8 @@ def load_default_config(config_type):
         config_file = bruker_spm_afm
     elif config_type == "bruker_txt_afm":
         config_file = bruker_txt_afm
+    elif config_type == "jpk_jpk_afm":
+        config_file = jpk_jpk_afm
 
     if config_file is not None:
         with open(config_file, encoding="utf-8") as f:

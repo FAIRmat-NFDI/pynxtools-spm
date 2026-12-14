@@ -76,7 +76,7 @@ __3.__ Create a NOMAD [archive](https://nomad-lab.eu/prod/v1/docs/reference/glos
   <source src="../assets/CreateArchiveFromCustomSchema.webm" type="video/mp4">
 </video>
 
-__4.__ After creating an archive entry, the data section will immediately expand for adding input data along with raw data files. Also drop the raw data file (e.g. `.sxm`, `.dat`, `.sm4`, or `.FLT`) and, if needed, the config file into the upload, and reference them from the entry. By filling in the required metadata (e.g., the name of the `nxdl`, software and hardware specifications) and saving the entry, the data is written into a NeXus file.
+__4.__ After creating an archive entry, the data section will immediately expand for adding input data along with raw data files. Also drop the raw data file (e.g. `.sxm`, `.dat`, `.sm4`, `.FLT`, or `.jpk`) and, if needed, the config file into the upload, and reference them from the entry. By filling in the required metadata (e.g., the name of the `nxdl`, software and hardware specifications) and saving the entry, the data is written into a NeXus file.
 
 <video controls>
   <source src="../assets/FinishupCustomizeUpload.webm" type="video/mp4">

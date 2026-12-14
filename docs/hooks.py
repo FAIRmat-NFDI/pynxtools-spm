@@ -74,6 +74,16 @@ def copy_config_and_plain_eln():
     shutil.copy(src_config, dst_config)
     shutil.copy(src_eln, dst_eln)
 
+    # AFM (JPK .jpk), packaged default config too.
+    dst_config = "docs/included_file_content/jpk_afm/config.json"
+    src_config = "src/pynxtools_spm/configs/jpk/jpk_jpk_afm.json"
+    dst_eln = "docs/included_file_content/jpk_afm/eln_data.yaml"
+    src_eln = "tests/data/jpk/afm/jpk_dflt_conf_down/eln_data.yaml"
+    dst_path = Path(dst_config)
+    dst_path.parent.mkdir(parents=True, exist_ok=True)
+    shutil.copy(src_config, dst_config)
+    shutil.copy(src_eln, dst_eln)
+
 
 def copy_eln_schema():
     # STS

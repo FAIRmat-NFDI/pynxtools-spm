@@ -168,6 +168,31 @@ Evidence:
   keeps `ScanDirection` and `Rotation` as metadata only.
   <https://sourceforge.net/p/gwyddion/code/HEAD/tree/trunk/gwyddion/modules/file/spmlabf.c>
 
+### JPK (`.jpk`)
+
+| TIFF tag (page 0) | Meaning |
+|---|---|
+| `Motion` | `topDown` or `bottomUp`: the slow scan direction. Trace and retrace are both stored, so the fast axis has no sign. |
+| `Grid_x0`, `Grid_y0` | **lower-left corner** of the scan frame; shifted to the centre, `offset = corner + length / 2`; [evidence](#jpk-jpk-corner-vendor-file-content). |
+| `Grid_uLength`, `Grid_vLength` | width and height of the scan frame. |
+| `0x8046`, `0x8047` | pixels per line and number of lines; x/y as AFMReader, pNanoLocz and AFM-Dashboard read them, not checked on data. |
+| `Grid_Theta` | rotation of the scan frame, written as `scan_angle_x` in rad (as MechScape and AFM-Dashboard read it); not applied, warning when not 0. |
+| `Grid_Reflect` | frame mirrored along y; assumed to run downwards from `Grid_y0`, warning when set. |
+
+The file stores the bottom row first. gwyddionpy turns it upside down, so the
+image gets one `np.flipud` against gwyddionpy. Trace and retrace are stored in
+the same left-to-right order, so the retrace needs no extra flip (height trace
+vs. retrace correlate with 0.99 as stored, -0.95 when one is mirrored).
+
+Evidence:
+
+- Gwyddion JPK import module `modules/file/jpkscan.c`: TIFF row `j` goes to
+  row `height - 1 - j`.
+  <https://github.com/christian-sahlmann/gwyddion/blob/master/modules/file/jpkscan.c>
+- Open: the recorded tip start position (`start-position.y`) is the centre of
+  the bottom row, which contradicts `Motion: topDown`. A JPK manual page on
+  `Motion`, or a file saved with `bottomUp`, would settle it.
+
 ### Omicron / RHK (`.sm4`)
 
 | Page header field | Meaning |
@@ -244,6 +269,7 @@ columns only, as the table states.
 | Omicron `.sm4` | `RHK_Xoffset`, `RHK_Yoffset` | none; `RHK_Xsize × \|RHK_Xscale\|` | centre | vendor manual, empirical test on vendor data |
 | Bruker NanoScope `.spm` | `\X Offset`, `\Y Offset` | `\Scan Size` (x), `\Scan Size` / `\Aspect Ratio` (y) | centre | vendor manual |
 | Bruker SPMLab `.FLT` | `OffsetX`, `OffsetY` | `ScanRangeX`, `ScanRangeY` | centre | empirical test on vendor data |
+| JPK `.jpk` | `Grid_x0`, `Grid_y0` | `Grid_uLength`, `Grid_vLength` | lower-left corner | vendor file content |
 | Nanonis `.dat` STS | `Bias>Offset (V)` | none | bias sweep, no lateral frame | start and end read from `Bias Spectroscopy>Sweep Start (V)`, `>Sweep End (V)` |
 | Bruker `.spm.txt` | `\X Offset`, `\Y Offset` | none | force ramp, no lateral frame | not applicable |
 
@@ -351,6 +377,27 @@ Other sources:
 - Not found: an SPMLab, ThermoMicroscopes or Veeco/Bruker Innova document
   defining `OffsetX`.
 
+#### JPK `.jpk`: corner, vendor file content
+
+No JPK document defining the `Grid_*` tags was found. The file records where
+the tip started the scan, and that point is the bottom-left pixel of the frame:
+
+| Key (`Scan properties`) | Value | Compared with the grid |
+|---|---|---|
+| `xy-scanner-position-map.xy-scanner.tip-scanner.start-position.x` | -12.500 µm | `Grid_x0`, the left edge |
+| `xy-scanner-position-map.xy-scanner.tip-scanner.start-position.y` | -12.451 µm | `Grid_y0` + 48.8 nm, half a pixel (25 µm / 256 / 2) |
+
+A centre reading would put the tip start in the middle of the frame.
+
+- Gwyddion `modules/file/jpkscan.c` only stores `Grid_x0`, `Grid_y0` as
+  metadata ("Origin X", "Origin Y") and does not place the image with them;
+  it gives the tag names, not their meaning.
+  <https://github.com/christian-sahlmann/gwyddion/blob/master/modules/file/jpkscan.c>
+- In the test file `Grid_x0 = Grid_y0 = -12.5 µm` and both lengths are
+  25 µm, so the corner reading gives a frame centred on the scanner origin.
+- Not found: a JPK document defining `Grid_x0`, or two scans of one area to
+  run the empirical test on.
+
 #### Omicron / RHK `.sm4`: centre, vendor manual and empirical test on vendor data
 
 The `.sm4` files come from Omicron microscopes (e.g. the VT-STM) run by an RHK
@@ -443,6 +490,7 @@ Where each sign comes from:
 | Bruker NanoScope `.spm` | `X`: Trace and Retrace layers are both stored | `+Y` / `-Y` from `\Frame direction` (`Up` / `Down`) |
 | Omicron `.sm4` | `X`: `RHK_ScanType` names the two passes, Forward and Backward, but neither it nor `RHK_Xscale`, whose sign is the same on both pages, says which way the tip ran along a line | `+Y` / `-Y` from the sign of `RHK_Yscale` |
 | Bruker SPMLab `.FLT` | `+X` / `-X` from `ScanDirection` (`FORWARD` / `BACKWARD`): one channel per file | `Y`: SPMLab stores no slow scan direction |
+| JPK `.jpk` | `X`: trace and retrace pages are both stored | `-Y` / `+Y` from `Motion` (`topDown` / `bottomUp`); bare with a warning for any other value |
 
 Bruker `.FLT` is the mirror image of the others: it is the one format whose
 fast direction is known per file and whose slow direction is not recorded at
@@ -482,3 +530,4 @@ all. A bare `Y` there means unknown, not upward.
 | `nanonis/stm/v_gen_4_descrb_nx_dt_down` | `const_dos_No14_002.sxm` | as above; recorded directly before `_003` over the same area (non-square 48 × 72 px, scan angle 108.5°) | CC BY 4.0 |
 | `omicron/stm/sm4_dflt_conf_down` | `Figure_6c.SM4` (original name `Figure 6(c).SM4`) | A. Shrestha, *Accommodating a Hexagonal Zeta-phase Mn2N Film on a Cubic MgO (001) Substrate*, [10.5281/zenodo.11043571](https://doi.org/10.5281/zenodo.11043571) | CC BY 4.0 |
 | `bruker/afm/spm_v_9_4_dflt_conf_up` | `tecky.0_00002.spm` | J. Vymazal et al., *Dataset for 'Layer-dependent oxidation spreading in multilayer graphene during AFM local anodic oxidation'*, [10.5281/zenodo.19707666](https://doi.org/10.5281/zenodo.19707666) (folder `Data/Figure 7`) | CC BY 4.0 |
+| `jpk/afm/jpk_dflt_conf_down`, `jpk/afm/jpk_descrb_nx_dt_down` | `save-2024.07.26-17.06.47.452.jpk` | S. Das et al., *Data set for the manuscript "Local Networks of Electrical Conductance in Hybrid Gold Nanoparticle-Polymer Films"*, [10.5281/zenodo.17350453](https://doi.org/10.5281/zenodo.17350453) | CC BY 4.0 |

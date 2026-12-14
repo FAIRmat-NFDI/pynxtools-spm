@@ -174,3 +174,14 @@ dflt
 descrb
 keepdims
 corrcoef
+bottomup
+Dutycycle
+Lineend
+Scanline
+Scanrate
+Tipsaver
+topdown
+cafm
+jpkscan
+Locz
+bibtex
