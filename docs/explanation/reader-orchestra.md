@@ -4,10 +4,10 @@
 
 Scanning Probe Microscopy (SPM) images a material surface at the nanometer or atomic scale with a physical probe. Experiments differ in their environment (e.g. ambient or vacuum), setup, probe–sample interaction, number of probes and actuation modes, to name but a few. This gives many sub-techniques, such as Scanning Tunneling Microscopy (STM), Scanning Tunneling Spectroscopy (STS) and Atomic Force Microscopy (AFM).
 
-Instruments from different companies write their data in different, mostly unstructured, data models and formats. To compare such data, the SPM community has developed [NeXus](https://www.nexusformat.org/) application definitions: [NXspm](https://fairmat-nfdi.github.io/nexus_definitions/classes/contributed_definitions/NXspm.html) as the common base, extended by [NXstm](https://fairmat-nfdi.github.io/nexus_definitions/classes/contributed_definitions/NXstm.html), [NXsts](https://fairmat-nfdi.github.io/nexus_definitions/classes/contributed_definitions/NXsts.html) and [NXafm](https://fairmat-nfdi.github.io/nexus_definitions/classes/contributed_definitions/NXafm.html).
+Instruments from different companies write their data in different, mostly unstructured, data models and formats. To compare such data, the FAIRmat SPM community has developed [NeXus](https://www.nexusformat.org/) application definitions: [NXspm](https://fairmat-nfdi.github.io/nexus_definitions/classes/contributed_definitions/NXspm.html) as the common base, extended by [NXstm](https://fairmat-nfdi.github.io/nexus_definitions/classes/contributed_definitions/NXstm.html), [NXsts](https://fairmat-nfdi.github.io/nexus_definitions/classes/contributed_definitions/NXsts.html) and [NXafm](https://fairmat-nfdi.github.io/nexus_definitions/classes/contributed_definitions/NXafm.html).
 
 !!! note
-    You can use [NXspm](https://fairmat-nfdi.github.io/nexus_definitions/classes/contributed_definitions/NXspm.html) for any SPM sub-technique, but it checks fewer concepts than the technique-specific definitions.
+    One can use the super application definition [NXspm](https://fairmat-nfdi.github.io/nexus_definitions/classes/contributed_definitions/NXspm.html) for any sub-technique, but the validation of the NeXus data file is not guaranteed.
 
 ## The readers
 
