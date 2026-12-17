@@ -1,6 +1,6 @@
 # Install pynxtools-spm in NOMAD
 
-To use `pynxtools-spm` in [NOMAD](https://nomad-lab.eu/nomad-lab/), install it in the same Python environment as the `nomad-lab` package. NOMAD finds the reader and the three example uploads (STS, STM and AFM) through the package's entry points, so no further configuration is needed.
+To use `pynxtools-spm` in [NOMAD](https://nomad-lab.eu/nomad-lab/), install it in the same Python environment as the `nomad-lab` package. NOMAD finds the reader, the **SPM** search app and the three example uploads (STS, STM and AFM) through the package's entry points, so no further configuration is needed.
 
 This is only useful if you run your own [NOMAD Oasis](https://nomad-lab.eu/prod/v1/docs/howto/oasis/configure.html), on your premises or in the cloud. The central NOMAD service already includes `pynxtools-spm`.
 
@@ -9,13 +9,13 @@ This is only useful if you run your own [NOMAD Oasis](https://nomad-lab.eu/prod/
 === "uv"
 
     ```bash
-    uv pip install pynxtools-spm[nomad]
+    uv pip install "pynxtools-spm[nomad]"
     ```
 
 === "pip"
 
     ```bash
-    pip install pynxtools-spm[nomad]
+    pip install "pynxtools-spm[nomad]"
     ```
 
 The `nomad` extra installs `nomad-lab` as well (see the [NOMAD Python library guide](https://nomad-lab.eu/prod/v1/docs/howto/programmatic/pythonlib.html)).
