@@ -141,6 +141,8 @@ venv.bak/
 
 # mkdocs documentation
 /site
+# Written by docs/hooks.py at each docs build, from the source files.
+docs/included_file_content/
 
 # mypy
 .mypy_cache/
