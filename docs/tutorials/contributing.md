@@ -1,13 +1,13 @@
-# __Development guide__
+# Development guide
 
 This tutorial guides you through setting up a working environment for developing `pynxtools-spm`, and explains the branching, development, and release workflows of the repository.
 
-## __What should you know before this tutorial?__
+## What should you know before this tutorial?
 
 - You should read the [installation tutorial](installation.md).
-- If you plan to support a new vendor file format, you should read the [reader structure](../explanation/reader-structure.md) and [how to extend the reader orchestra](../how-to-guides/how-to-extend-readers.md).
+- If you plan to support a new vendor file format, you should read the [reader structure](../explanation/reader-structure.md) and [how to extend the readers](../how-to-guides/how-to-extend-readers.md).
 
-## __What you will know at the end of this tutorial?__
+## What you will know at the end of this tutorial?
 
 You will know
 
@@ -18,14 +18,14 @@ You will know
 - how to contribute on GitHub,
 - how a new version is released.
 
-## __Setup__
+## Setup
 
 Clone the repository and install it in editable mode together with the `dev` and `docs` extras, as described in [Install in development mode](installation.md#install-in-development-mode). This also installs the [pre-commit](https://pre-commit.com/) hooks, which run the linters automatically before every commit.
 
 ??? info "Structure of the `pynxtools-spm` repository"
     The source code is located in [`src/pynxtools_spm`](https://github.com/FAIRmat-NFDI/pynxtools-spm/tree/develop/src/pynxtools_spm); see [reader structure](../explanation/reader-structure.md) for its subpackages. The unit tests are located in [`tests`](https://github.com/FAIRmat-NFDI/pynxtools-spm/tree/develop/tests), with their input files in `tests/data`. The documentation is located in [`docs`](https://github.com/FAIRmat-NFDI/pynxtools-spm/tree/develop/docs).
 
-## __Branching model__
+## Branching model
 
 `pynxtools-spm` follows the same branching model as `nomad-FAIR` and `nomad-docs`
 (see [pynxtools#681](https://github.com/FAIRmat-NFDI/pynxtools/issues/681)).
@@ -51,7 +51,7 @@ allows PRs into `main` only from `release/*` branches. PRs from any other branch
 fail this check. It is enforced by marking it as a required status check in the branch protection rule
 for `main`.
 
-## __Development workflow__
+## Development workflow
 
 1. Create a feature branch from `develop`:
 
@@ -70,7 +70,7 @@ for `main`.
 
 GitHub Actions then check the linting, formatting, and spelling, run the tests against several Python versions, and build the documentation. Once these checks pass and the code has been peer-reviewed, your changes are merged into `develop` and shipped with the next release.
 
-### __Linting and formatting__
+### Linting and formatting
 
 The code is linted and formatted with [`ruff`](https://docs.astral.sh/ruff/) and statically type-checked with [`mypy`](https://mypy-lang.org/). The pre-commit hooks additionally modernize the syntax (`pyupgrade`), strip outputs from Jupyter notebooks (`nbstripout`), and check the spelling of the code and documentation (`cspell`, configured in `cspell.json`). Run all hooks on the whole repository with:
 
@@ -88,7 +88,7 @@ mypy src/pynxtools_spm tests
 
 Drop `--check` from the `ruff format` command to apply the formatting.
 
-### __Testing__
+### Testing
 
 The tests are written with [`pytest`](https://docs.pytest.org/). Run the whole test suite with:
 
@@ -98,7 +98,7 @@ pytest -sv tests/
 
 When you add a new parser or formatter, add test cases for it to the `tests` directory and include only the necessary input files in a subdirectory of `tests/data`.
 
-### __Editing the documentation__
+### Editing the documentation
 
 The documentation is built with [MkDocs](https://www.mkdocs.org/) using the [Material](https://squidfunk.github.io/mkdocs-material/) theme; its sources are the Markdown files in `docs`, and the navigation is defined in `mkdocs.yml`. Serve the documentation locally with live reload:
 
@@ -108,7 +108,7 @@ mkdocs serve
 
 and open [http://127.0.0.1:8000/](http://127.0.0.1:8000/) in your browser. The build additionally requires the `tree` command line utility, which is used to render the package structure.
 
-## __Release workflow__
+## Release workflow
 
 1. Create the release branch from `develop`:
 
@@ -126,10 +126,10 @@ and open [http://127.0.0.1:8000/](http://127.0.0.1:8000/) in your browser. The b
 1. If you fixed anything directly on the release branch, open a PR from `release/vX.Y.Z` into `develop` so the fixes are not lost in ongoing development.
 1. Delete the `release/vX.Y.Z` branch.
 
-## __Developing pynxtools-spm as a NOMAD plugin__
+## Developing pynxtools-spm as a NOMAD plugin
 
 If you plan to contribute to the NOMAD plugin functionality of `pynxtools-spm` (e.g., the example uploads or the SPM app in `src/pynxtools_spm/nomad`), it often makes sense to use the NOMAD development environment `nomad-distro-dev`. You can learn more in the [NOMAD documentation](https://nomad-lab.eu/prod/v1/staging/docs/howto/develop/setup.html#nomad-distro-dev-development-environment-for-the-core-nomad-package-and-nomad-plugins).
 
-## __Troubleshooting__
+## Troubleshooting
 
 If you face any issues with the reader or when setting up the development environment, please create a new [GitHub issue](https://github.com/FAIRmat-NFDI/pynxtools-spm/issues/new).

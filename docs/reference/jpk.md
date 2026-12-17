@@ -107,5 +107,5 @@ The ELN file must set `experiment_technique: AFM`.
 - [Scan region in JPK `.jpk`](../explanation/scan-region/jpk.md)
 - [Supported vendor files and formats](../explanation/reader-orchestra.md#supported-vendor-files-and-formats)
 - [Work with Reader](../how-to-guides/work-with-reader.md)
-- [Use Reader from Command Line](standalone-usages.md)
+- [Use Reader from Command Line](standalone-usage.md)
 - [gwyddionpy](https://pypi.org/project/gwyddionpy/){:target="_blank" rel="noopener"}, which reads the `.jpk` images

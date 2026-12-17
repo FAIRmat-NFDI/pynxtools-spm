@@ -1,7 +1,7 @@
 # How to Extend Readers
 The `pynxtools-spm` reader package is designed in a modular way to make it easy to add new readers (for other techniques) and extend the existing readers for newer file formats. Currently, the reader suite of `pynxtools-spm` hosts multiple readers for `STS`, `STM`, and `AFM` experiments. It is envisioned that in the future, more readers for diverse file formats of other SPM techniques will be included in this package.
 
-## __Extend File Formats or Add New Techniques__
+## Extend File Formats or Add New Techniques
 
 This is an open-source project and any contribution to this project is welcome. Before proceeding with the steps below, please first read the [reader structure](../explanation/reader-structure.md) to understand the modular design of the reader package.
 

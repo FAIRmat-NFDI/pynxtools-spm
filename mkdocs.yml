@@ -26,7 +26,7 @@ nav:
           - explanation/scan-region/omicron-sm4.md
           - explanation/scan-region/jpk.md
   - Reference:
-      - reference/standalone-usages.md
+      - reference/standalone-usage.md
       - reference/nanonis.md
       - reference/omicron.md
       - reference/bruker.md

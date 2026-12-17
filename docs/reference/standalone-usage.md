@@ -1,11 +1,11 @@
-# Standalone Usages
+# Use the Reader from the Command Line
 `pynxtools-spm` is a tool for converting content from a raw data file and user provided data to the NeXus file according to the NeXus application definitions for SPM techniques.
 
 One can use [NOMAD](https://nomad-lab.eu/) (see how to upload in NOMAD [documentation](../tutorials/use-reader-in-nomad.md)) research data management system (RMD) to upload the raw data files or command in terminal (needs `pynxtools-spm` installed in your local Python environment, see [installation guide](../tutorials/installation.md), or the [Docker image](#run-in-docker)) to convert the raw data files into NeXus file.
 
 For the formats, versions, and default config files of each vendor, see the reference pages [Nanonis](nanonis.md), [Omicron](omicron.md), and [Bruker](bruker.md).
 
-## __Convert Data__
+## Convert Data
 After installing `pynxtools-spm` package, one can use the command line interface (CLI) to convert the raw data files into NeXus file. (see all available options by `pynx convert --help`).
 
 To convert the raw data files from various techniques, use a command similar to the following -
@@ -83,7 +83,7 @@ Download and try with the [Bruker NanoScope force-curve example files](../assets
 !!! note
     The `.spm.txt` file is the ASCII export of a force ramp, not of an image: the extend (`_Ex`) and retract (`_Rt`) halves of the ramp become the `NXdata` groups `deflection_extension`, `height_sensor_extension`, `deflection_retrace` and `height_sensor_retrace`. Because the reader dispatches on the file extension, __every__ `.txt` file passed with `experiment_technique: AFM` is routed to this handler.
 
-## __Run in Docker__ { #run-in-docker }
+## Run in Docker { #run-in-docker }
 
 The [Docker image](../tutorials/installation.md#use-the-docker-image) runs `pynx convert` with the arguments you pass after the image name. So every command on this page works in Docker: drop `pynx convert` and put the rest after the image name.
 
