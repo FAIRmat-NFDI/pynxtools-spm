@@ -20,7 +20,20 @@ You will know
 
 ## Setup
 
-Clone the repository and install it in editable mode together with the `dev` and `docs` extras, as described in [Install in development mode](installation.md#install-in-development-mode). This also installs the [pre-commit](https://pre-commit.com/) hooks, which run the linters automatically before every commit.
+Clone the repository and install it in editable mode with the `dev` and `docs` extras:
+
+```bash
+git clone https://github.com/FAIRmat-NFDI/pynxtools-spm.git
+cd pynxtools-spm
+uv pip install -e ".[dev,docs]"
+```
+
+Then install the [pre-commit](https://pre-commit.com/) hooks, which run the linters before every commit, and create a branch:
+
+```bash
+pre-commit install
+git checkout -b <branch_name>
+```
 
 ??? info "Structure of the `pynxtools-spm` repository"
     The source code is located in [`src/pynxtools_spm`](https://github.com/FAIRmat-NFDI/pynxtools-spm/tree/develop/src/pynxtools_spm); see [reader structure](../explanation/reader-structure.md) for its subpackages. The unit tests are located in [`tests`](https://github.com/FAIRmat-NFDI/pynxtools-spm/tree/develop/tests), with their input files in `tests/data`. The documentation is located in [`docs`](https://github.com/FAIRmat-NFDI/pynxtools-spm/tree/develop/docs).
@@ -106,7 +119,7 @@ The documentation is built with [MkDocs](https://www.mkdocs.org/) using the [Mat
 mkdocs serve
 ```
 
-and open [http://127.0.0.1:8000/](http://127.0.0.1:8000/) in your browser. The build additionally requires the `tree` command line utility, which is used to render the package structure.
+and open [http://127.0.0.1:8000/](http://127.0.0.1:8000/) in your browser.
 
 ## Release workflow
 

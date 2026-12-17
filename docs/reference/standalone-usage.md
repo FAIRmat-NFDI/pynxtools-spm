@@ -85,7 +85,20 @@ Download and try with the [Bruker NanoScope force-curve example files](../assets
 
 ## Run in Docker { #run-in-docker }
 
-The [Docker image](../tutorials/installation.md#use-the-docker-image) runs `pynx convert` with the arguments you pass after the image name. So every command on this page works in Docker: drop `pynx convert` and put the rest after the image name.
+The [Docker](https://docs.docker.com/get-started/) image contains `pynxtools` and `pynxtools-spm`. Its tag is the `pynxtools-spm` version, and `latest` is the newest release:
+
+```bash
+docker pull ghcr.io/fairmat-nfdi/pynxtools-spm:<version>
+```
+
+To build it from a clone of the repository instead:
+
+```bash
+docker build -f docker/Dockerfile \
+  --build-arg PYNXTOOLS_SPM_VERSION=<version> -t pynxtools-spm:<version> .
+```
+
+The image runs `pynx convert` with the arguments you pass after the image name. So every command on this page works in Docker: drop `pynx convert` and put the rest after the image name.
 
 | Option | Meaning |
 |---|---|

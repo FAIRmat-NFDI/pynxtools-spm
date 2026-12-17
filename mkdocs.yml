@@ -14,6 +14,7 @@ nav:
       - tutorials/contributing.md
   - How-To Guides:
       - how-to-guides/work-with-reader.md
+      - how-to-guides/install-in-nomad.md
       - how-to-guides/how-to-extend-readers.md
   - Explanation:
       - explanation/reader-orchestra.md

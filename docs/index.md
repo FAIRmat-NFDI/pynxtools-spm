@@ -28,6 +28,7 @@ To use `pynxtools-spm` well, you need a basic understanding of NeXus and of the 
 ### How-To Guides
 
 - [Work with Reader](how-to-guides/work-with-reader.md)
+- [Install pynxtools-spm in NOMAD](how-to-guides/install-in-nomad.md)
 - [Extend the Readers](how-to-guides/how-to-extend-readers.md)
 
 </div>

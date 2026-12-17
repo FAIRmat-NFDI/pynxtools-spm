@@ -1,6 +1,6 @@
 # Use Reader in NOMAD
 
-The reader functionality of the `pynxtools-spm` package can be used in [NOMAD](https://nomad-lab.eu/nomad-lab/) if the package is installed together with the `pynxtools` package in NOMAD. For instructions on installing `pynxtools-spm` with NOMAD, please follow the [installation guide](installation.md#install-pynxtools-spm-with-nomad).
+The reader of `pynxtools-spm` can be used in [NOMAD](https://nomad-lab.eu/nomad-lab/) when `pynxtools-spm` is installed there (see [Install pynxtools-spm in NOMAD](../how-to-guides/install-in-nomad.md)).
 
 ## Who is this tutorial for?
 
@@ -8,8 +8,8 @@ This tutorial is for experimentalists who want to store, organize, and share the
 
 ## What should you know before this tutorial?
 
-- You have access to a NOMAD installation (the [central NOMAD](https://nomad-lab.eu/prod/v1/gui/search/entries) or your own [NOMAD Oasis](https://nomad-lab.eu/prod/v1/docs/howto/oasis/configure.html)) in which `pynxtools-spm` is installed, see the [installation guide](installation.md#install-pynxtools-spm-with-nomad).
-- You know which three input files the readers need — a raw (experimental) file, a config file, and an ELN file. They are described in [Reader Orchestra](../explanation/reader-orchestra.md#input-files) and in [Work with Reader](../how-to-guides/work-with-reader.md).
+- You have access to a NOMAD installation (the [central NOMAD](https://nomad-lab.eu/prod/v1/gui/search/entries) or your own [NOMAD Oasis](https://nomad-lab.eu/prod/v1/docs/howto/oasis/configure.html)) in which `pynxtools-spm` is installed, see [Install pynxtools-spm in NOMAD](../how-to-guides/install-in-nomad.md).
+- You know which three input files the readers need — a raw (experimental) file, a config file, and an ELN file. They are described in [SPM Readers](../explanation/reader-orchestra.md#input-files) and in [Work with Reader](../how-to-guides/work-with-reader.md).
 - It helps to be familiar with the [NOMAD glossary](https://nomad-lab.eu/prod/v1/staging/docs/reference/glossary.html), especially the terms *upload*, *entry*, and *archive*.
 
 ## What you will know at the end of this tutorial?
