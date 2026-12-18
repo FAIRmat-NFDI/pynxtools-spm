@@ -1,18 +1,18 @@
-# __Use Reader in NOMAD__
+# Use Reader in NOMAD
 
-The reader functionality of the `pynxtools-spm` package can be used in [NOMAD](https://nomad-lab.eu/nomad-lab/) if the package is installed together with the `pynxtools` package in NOMAD. For instructions on installing `pynxtools-spm` with NOMAD, please follow the [installation guide](installation.md#install-pynxtools-spm-with-nomad).
+The reader of `pynxtools-spm` can be used in [NOMAD](https://nomad-lab.eu/nomad-lab/) when `pynxtools-spm` is installed there (see [Install pynxtools-spm in NOMAD](../how-to-guides/install-in-nomad.md)).
 
-## __Who is this tutorial for?__
+## Who is this tutorial for?
 
 This tutorial is for experimentalists who want to store, organize, and share their STM, STS, or AFM data in NOMAD instead of converting files on their own machine. No Python knowledge is required — everything happens in the NOMAD graphical user interface (GUI).
 
-## __What should you know before this tutorial?__
+## What should you know before this tutorial?
 
-- You have access to a NOMAD installation (the [central NOMAD](https://nomad-lab.eu/prod/v1/gui/search/entries) or your own [NOMAD Oasis](https://nomad-lab.eu/prod/v1/docs/howto/oasis/configure.html)) in which `pynxtools-spm` is installed, see the [installation guide](installation.md#install-pynxtools-spm-with-nomad).
-- You know which three input files the readers need — a raw (experimental) file, a config file, and an ELN file. They are described in [Reader Orchestra](../explanation/reader-orchestra.md#input-files) and in [Work with Reader](../how-to-guides/work-with-reader.md).
+- You have access to a NOMAD installation (the [central NOMAD](https://nomad-lab.eu/prod/v1/gui/search/entries) or your own [NOMAD Oasis](https://nomad-lab.eu/prod/v1/docs/howto/oasis/configure.html)) in which `pynxtools-spm` is installed, see [Install pynxtools-spm in NOMAD](../how-to-guides/install-in-nomad.md).
+- You know which three input files the readers need — a raw (experimental) file, a config file, and an ELN file. They are described in [SPM Readers](../explanation/reader-orchestra.md#input-files) and in [Work with Reader](../how-to-guides/work-with-reader.md).
 - It helps to be familiar with the [NOMAD glossary](https://nomad-lab.eu/prod/v1/staging/docs/reference/glossary.html), especially the terms *upload*, *entry*, and *archive*.
 
-## __What you will know at the end of this tutorial?__
+## What you will know at the end of this tutorial?
 
 You will know
 
@@ -30,11 +30,11 @@ You will know
 
     The current release of `pynxtools-spm` is `v0.3.0` and requires `pynxtools>=0.15.0`. In later versions of NOMAD, the GUI may look different from the screenshots and recordings below, but the overall workflow remains the same.
 
-## __Steps__
+## Steps
 
 The three routes below are ordered by increasing effort. Route 1 needs no data of your own, route 2 converts your own data inside NOMAD, and route 3 uploads a NeXus file you converted yourself.
 
-### __1. Use an example available in NOMAD__
+### 1. Use an example available in NOMAD
 
 If `pynxtools-spm` is installed as a plugin in NOMAD, three demo examples are available. Starting with these examples may help you to understand how to use the `pynxtools-spm` readers' functionality in NOMAD.
 
@@ -52,7 +52,7 @@ Each example upload contains a raw data file, a config file, an ELN schema file,
 
 These examples in NOMAD can be utilized to extend or modify the reader input files, such as modifying the `ELN schema file` or the `config file`, to customize the reader functionality according to user requirements. For details, see the [Work with Reader](../how-to-guides/work-with-reader.md) guide.
 
-### __2. Drag and drop your own data__
+### 2. Drag and drop your own data
 
 The three examples mentioned above may not be sufficient to store all data and metadata from your experiment. Therefore, you can modify the ELN schema file to structure and store metadata according to the application definitions. Below are a few steps to upload data in NOMAD using the drag-and-drop method:
 
@@ -84,11 +84,11 @@ __4.__ After creating an archive entry, the data section will immediately expand
 
 The resulting `.nxs` file appears in the upload next to the raw files, and its content can be browsed with the built-in [H5Web](https://h5web.panosc.eu/) viewer.
 
-### __3. Upload an already converted NeXus file__
+### 3. Upload an already converted NeXus file
 
-If you converted your data on your own machine with the command line interface (see [Use Reader from Command Line](../reference/standalone-usages.md)), you can simply drop the resulting `.nxs` file into a NOMAD upload. NOMAD recognizes the NeXus file through `pynxtools` and creates an entry for it, so the data becomes searchable and can be inspected with H5Web — no ELN schema or config file is needed in this case.
+If you converted your data on your own machine with the command line interface (see [Use Reader from Command Line](../reference/standalone-usage.md)), you can simply drop the resulting `.nxs` file into a NOMAD upload. NOMAD recognizes the NeXus file through `pynxtools` and creates an entry for it, so the data becomes searchable and can be inspected with H5Web — no ELN schema or config file is needed in this case.
 
-### __4. How the conversion is triggered__
+### 4. How the conversion is triggered
 
 It is worth understanding what happens when you press *save* in route 2, because this is where `pynxtools-spm` is actually called.
 
@@ -126,10 +126,10 @@ When the entry is saved, NOMAD writes the GUI metadata into an ELN file, hands i
 !!! note
     The `reader` and `nxdl` values must match your technique: `NXsts`, `NXstm`, or `NXafm` — all with `reader: spm`. The `input_files` list must contain the raw data file and, unless the default config shipped with the package is sufficient, the config file.
 
-## __Further reading__
+## Further reading
 
 - [Installation](installation.md)
 - [Work with Reader](../how-to-guides/work-with-reader.md)
-- [Use Reader from Command Line](../reference/standalone-usages.md)
+- [Use Reader from Command Line](../reference/standalone-usage.md)
 - [Supported vendor files and formats](../explanation/reader-orchestra.md#supported-vendor-files-and-formats)
 - [Schemas for ELNs in NOMAD](https://nomad-lab.eu/prod/v1/staging/docs/howto/customization/elns.html#schemas-for-elns)

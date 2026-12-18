@@ -185,5 +185,5 @@ or visit the
 - [Scan region in Bruker SPMLab `.FLT`](../explanation/scan-region/bruker-flt.md)
 - [Supported vendor files and formats](../explanation/reader-orchestra.md#supported-vendor-files-and-formats)
 - [Work with Reader](../how-to-guides/work-with-reader.md)
-- [Use Reader from Command Line](standalone-usages.md)
+- [Use Reader from Command Line](standalone-usage.md)
 - [gwyddionpy](https://pypi.org/project/gwyddionpy/) — reads both the `SPMLab` `.flt` and the NanoScope `.spm` formats
