@@ -62,7 +62,7 @@ The version of a Bruker `NanoScope` file is stated by the `\Version` key at the 
 
 ### Input files
 
-All three readers take the same three input files.
+All three readers take the same three input files: a raw data file, a config file and an ELN (Electronic Lab Notebook) file.
 
 #### Raw data file
 
