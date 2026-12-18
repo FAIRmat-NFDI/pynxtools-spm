@@ -165,10 +165,20 @@ def copy_miscellaneous_files():
         dst_path.write_text(json.dumps(content, indent=4))
 
 
+def _has_content(entry):
+    """True for files, and for folders that hold files outside `__pycache__`.
+
+    Leftover folders with only `.pyc` files are not part of the repository.
+    """
+    if entry.is_file():
+        return True
+    return any(f.is_file() and "__pycache__" not in f.parts for f in entry.rglob("*"))
+
+
 def _tree_lines(path, depth, prefix=""):
     """Yield the lines of a `tree`-like listing of `path`, `depth` levels deep."""
     entries = sorted(
-        (e for e in path.iterdir() if e.name != "__pycache__"),
+        (e for e in path.iterdir() if e.name != "__pycache__" and _has_content(e)),
         key=lambda e: e.name,
     )
     for i, entry in enumerate(entries):

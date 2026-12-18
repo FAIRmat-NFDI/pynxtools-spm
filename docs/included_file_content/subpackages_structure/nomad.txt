@@ -9,6 +9,4 @@ pynxtools_spm/nomad
 │   ├── afm
 │   ├── stm
 │   └── sts
-├── nomad_example_paths.py
-└── north_tools
-    └── spm
+└── nomad_example_paths.py
