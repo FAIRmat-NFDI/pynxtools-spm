@@ -1,13 +1,21 @@
 """The files for the Galaxy ELN tools are shipped and fit together."""
 
 import re
+import xml.etree.ElementTree as ET
+from pathlib import Path
+from types import SimpleNamespace
 
+import pynxtools
 import pytest
 import yaml
 
 from pynxtools_spm.galaxy import ELN_INSTRUCTIONS_FILE, ELN_RULES_FILE
+from pynxtools_spm.nxformatters.base_formatter import SPMformatter
 
 RULES = yaml.safe_load(ELN_RULES_FILE.read_text(encoding="utf-8"))
+NXNOTE_FILE = (
+    Path(pynxtools.__file__).parent / "definitions/base_classes/NXnote.nxdl.xml"
+)
 
 
 def read_sections():
@@ -100,3 +108,29 @@ def test_header_markers(line, technique):
         )
     ]
     assert hits == ([technique] if technique else [])
+
+
+def test_note_keys_are_note_fields():
+    """The tools write `note` as it is into the ELN, so each key must be an NXnote field."""
+    fields = {
+        element.get("name")
+        for element in ET.parse(NXNOTE_FILE).getroot()
+        if element.tag.endswith("}field")
+    }
+    assert RULES["note"], "no note"
+    assert set(RULES["note"]) <= fields, set(RULES["note"]) - fields
+    assert all(
+        isinstance(text, str) and text.strip() for text in RULES["note"].values()
+    )
+
+
+def test_eln_note_goes_to_the_entry_note(tmp_path):
+    """The ELN's `Note` is the entry's NXnote; the sample's own `Note` stays apart."""
+    eln_file = tmp_path / "eln_data.yaml"
+    eln = {"Note": RULES["note"], "Sample": {"History": {"Note": {"description": "a"}}}}
+    eln_file.write_text(yaml.safe_dump(eln), encoding="utf-8")
+    # _get_eln_dict only sets `timezone` on its instance; a plain object stands in for the formatter.
+    flat = SPMformatter._get_eln_dict(SimpleNamespace(), eln_file)
+    for key, text in RULES["note"].items():
+        assert flat[f"/ENTRY[entry]/NOTE[note]/{key}"] == text
+    assert flat["/ENTRY[entry]/SAMPLE[sample]/History/NOTE[note]/description"] == "a"
