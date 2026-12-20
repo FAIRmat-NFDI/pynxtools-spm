@@ -1,7 +1,4 @@
-"""Files for the Galaxy ELN tools: the ELN rules and the LLM instructions.
-
-See https://github.com/FAIRmat-NFDI/pynxtools-spm/issues/131.
-"""
+"""Files for the Galaxy ELN tools: the ELN rules and the LLM instructions."""
 
 from pathlib import Path
 

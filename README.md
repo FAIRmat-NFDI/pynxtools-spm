@@ -38,7 +38,7 @@ Learn how to manage [python versions](https://github.com/pyenv/pyenv) and
 This package is a reader plugin for [`pynxtools`](https://github.com/FAIRmat-NFDI/pynxtools) and can be installed together with `pynxtools`:
 
 ```shell
-uv pip install pynxtools[spm]
+uv pip install "pynxtools[spm]"
 ```
 
 for the latest released version.
@@ -46,7 +46,7 @@ for the latest released version.
 To use the plugin in [NOMAD](https://nomad-lab.eu/nomad-lab/), install it with the `nomad` extra:
 
 ```shell
-uv pip install pynxtools-spm[nomad]
+uv pip install "pynxtools-spm[nomad]"
 ```
 
 ## Docs

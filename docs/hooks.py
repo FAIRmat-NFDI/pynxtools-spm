@@ -1,6 +1,5 @@
 import json
 import shutil
-import subprocess
 from pathlib import Path
 
 
@@ -166,55 +165,40 @@ def copy_miscellaneous_files():
         dst_path.write_text(json.dumps(content, indent=4))
 
 
-def generate_folder_structure():
-    # Parsers
-    dst = "docs/included_file_content/subpackages_structure"
-    parser_output_path = Path(dst) / "parsers.txt"
-    nxformatter_output_path = Path(dst) / "nxformatters.txt"
-    config_output_path = Path(dst) / "configs.txt"
-    nomad_output_path = Path(dst) / "nomad.txt"
+def _has_content(entry):
+    """True for files, and for folders that hold files outside `__pycache__`.
 
-    # Subpackages
-    parser_path = Path("src/pynxtools_spm/parsers")
-    nxformatters_path = Path("src/pynxtools_spm/nxformatters")
-    config_path = Path("src/pynxtools_spm/configs")
-    nomad_path = Path("src/pynxtools_spm/nomad")
-    parser_path.parent.mkdir(parents=True, exist_ok=True)
-    nxformatters_path.parent.mkdir(parents=True, exist_ok=True)
-    config_path.parent.mkdir(parents=True, exist_ok=True)
-    nomad_path.parent.mkdir(parents=True, exist_ok=True)
+    Leftover folders with only `.pyc` files are not part of the repository.
+    """
+    if entry.is_file():
+        return True
+    return any(f.is_file() and "__pycache__" not in f.parts for f in entry.rglob("*"))
 
-    command_input_tuple = (
-        (parser_path, parser_output_path),
-        (nxformatters_path, nxformatter_output_path),
-        (config_path, config_output_path),
-        (nomad_path, nomad_output_path),
+
+def _tree_lines(path, depth, prefix=""):
+    """Yield the lines of a `tree`-like listing of `path`, `depth` levels deep."""
+    entries = sorted(
+        (e for e in path.iterdir() if e.name != "__pycache__" and _has_content(e)),
+        key=lambda e: e.name,
     )
+    for i, entry in enumerate(entries):
+        last = i == len(entries) - 1
+        yield f"{prefix}{'└── ' if last else '├── '}{entry.name}"
+        if entry.is_dir() and depth > 1:
+            yield from _tree_lines(entry, depth - 1, prefix + ("    " if last else "│   "))
 
-    # '-I __pycache__' keeps byte-code caches out of the rendered module
-    # structure, so that the output does not depend on whether the package has
-    # been imported before the documentation is built.
-    cmd = [
-        "tree",
-        "-L",
-        "2",
-        "-I",
-        "__pycache__",
-    ]
 
-    for input_path, output_file in command_input_tuple:
-        try:
-            cmd_with_arg = [*cmd, str(input_path.absolute())]
-            result = subprocess.run(
-                cmd_with_arg, capture_output=True, text=True, check=True
-            )
-            # create file if does not exist and  Write the output to file
-            output_file.parent.mkdir(parents=True, exist_ok=True)
-            output_file.write_text(result.stdout.split("pynxtools-spm/src/")[-1])
-        except subprocess.CalledProcessError as e:
-            raise RuntimeError(
-                f"Error executing command {' '.join(cmd_with_arg)}: {e.stderr}"
-            ) from e
+def generate_folder_structure():
+    """Write the structure of each subpackage, two levels deep, for the docs.
+
+    Built in Python (no `tree` command), so the docs build needs no system tool.
+    """
+    dst = Path("docs/included_file_content/subpackages_structure")
+    dst.mkdir(parents=True, exist_ok=True)
+    for name in ("parsers", "nxformatters", "configs", "nomad"):
+        package = Path("src/pynxtools_spm") / name
+        lines = [f"pynxtools_spm/{name}", *_tree_lines(package, depth=2)]
+        (dst / f"{name}.txt").write_text("\n".join(lines) + "\n", encoding="utf-8")
 
 
 def copy_hook(*args, **kwargs):
