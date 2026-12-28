@@ -21,10 +21,47 @@ TODO: Add simple description of the module
 # limitations under the License.
 #
 
+from collections.abc import Iterator
+from pathlib import Path
+
 import numpy as np
 from typing import Dict, Any
 
 UNIT_TO_SKIP = ["on/off", "off", "on", "off/on"]
+
+
+def header_lines(
+    file_path: str | Path, stop: str | None = None, max_lines: int = 1000
+) -> Iterator[str]:
+    """Yield the text lines at the start of a file.
+
+    Each line comes without spaces and quotes around it. Reading stops at the
+    line ``stop``, after ``max_lines`` lines, or at the end of the file. The
+    lines are decoded as latin-1, which never fails, so binary data after the
+    header does no harm.
+    """
+    with open(file_path, "rb") as file:
+        for _, raw_line in zip(range(max_lines), file):
+            line = raw_line.decode("latin-1").strip().strip('"')
+            if line == stop:
+                return
+            yield line
+
+
+def read_nanoscope_version(file_path: str | Path) -> tuple[str | None, str | None]:
+    """Read the version from the '\\Version' line at the top of a Bruker NanoScope header.
+
+    The version is written as a hex number whose first digits are the
+    version, e.g. '0x09400105' is NanoScope 9.40.
+    """
+    for line in header_lines(file_path, stop="\\*File list end", max_lines=50):
+        if line.startswith("\\Version:"):
+            raw = line.split(":", 1)[1].strip()
+            digits = raw.removeprefix("0x")
+            if digits[:4].isdigit():
+                return "NanoScope", f"{int(digits[:2])}.{digits[2:4]}"
+            return "NanoScope", raw or None
+    return None, None
 
 
 def nested_path_to_slash_separated_path(

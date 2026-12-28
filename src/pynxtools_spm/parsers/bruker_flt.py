@@ -68,6 +68,22 @@ class FltBruker(SPMBase):
     key-value metadata of the file header.
     """
 
+    supported_vendor = "bruker"
+
+    @classmethod
+    def detect_software(cls, file_path) -> tuple[str | None, str | None]:
+        """Read the software, e.g. ("SPMLab", "1.00").
+
+        These are 'Program' and 'Version' in the '[Data Version]' section at
+        the top of the header.
+        """
+        found: dict[str, str | None] = {}
+        for line in phs.header_lines(file_path, stop="[Data Parameters]"):
+            key, separator, value = line.partition("=")
+            if separator and key in ("Program", "Version"):
+                found[key] = value.strip() or None
+        return found.get("Program"), found.get("Version")
+
     @staticmethod
     def _split_value_and_unit(value: Any) -> tuple[Any, str | None]:
         """Split a metadata value into its numeric part and its unit.

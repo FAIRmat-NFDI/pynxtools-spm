@@ -38,6 +38,8 @@ Readers support the following vendor files and formats. The version column refer
 | `AFM (force curve)` | [Bruker](../reference/bruker.md) | Bruker `NanoScope` ASCII export | `9.x` (Dimension Icon) | `.spm.txt` |
 | `AFM` | [JPK](../reference/jpk.md) | JPK SPM software (read with [gwyddionpy](https://pypi.org/project/gwyddionpy/)) | `6.4.22`, `6.1.176` (NanoWizard 3) | `.jpk` |
 
+The reader chooses the parser by the file extension alone. Every data file also names the software that wrote it and its version, and the reader reads them from the start of the file. If the ELN file gives `software/vendor` or `software/model`, the reader checks them against the file. When they do not match, the reader logs a warning but still converts the file and writes the ELN values as they are. This way, older ELN files keep working.
+
 Each vendor has its own reference page with the supported formats, the default config file, and a runnable conversion command: [Nanonis](../reference/nanonis.md), [Omicron](../reference/omicron.md), [Bruker](../reference/bruker.md), and [JPK](../reference/jpk.md).
 
 The version of a Bruker FLT file is stated in the `[Data Version]` section at the beginning of the file header (`Program=SPMLab` and `Version=1.00`), while the Nanonis generic version denotes the generation of the Nanonis control software, not the `:NANONIS_VERSION:` entry of the file header. The reader compares file extensions case-insensitively, so both `.flt` and `.FLT` are accepted.

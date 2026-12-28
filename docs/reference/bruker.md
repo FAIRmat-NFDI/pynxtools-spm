@@ -28,12 +28,16 @@ key at the top of the header of both `.spm` and `.spm.txt` (`\Version: 0x0940010
 reference files, i.e. NanoScope 9.x). The reader compares extensions case-insensitively, so the
 `.FLT` spelling written by SPMLab is accepted as well.
 
-The parser is selected from the file extension together with the ELN entries
-`INSTRUMENT[instrument]/software/vendor` and `INSTRUMENT[instrument]/software/model`. For the
-Bruker formats the recognized `model` values are `SPMLab 1.00` (`.flt`), `9.64` (`.spm`) and
-`NanoScope` (`.spm.txt`), each with `vendor: Bruker`. If `model` is left empty, the reader falls
-back to trying every parser registered for the extension, which is unambiguous today because each
-Bruker extension has exactly one parser.
+The reader knows from the file extension which parser to use, so the ELN does not need to
+say anything about the software. Each Bruker file also names the software that wrote it, and the
+reader reads this name and version from the file header: `SPMLab 1.00` for `.flt` files and
+`NanoScope 9.40` for `.spm` and `.spm.txt` files.
+
+You can still give `vendor` and `model` under `INSTRUMENT[instrument]/software` in the ELN file.
+In that case, the reader checks them against the file. For `model`, you can write the name, the
+version or both, e.g. `SPMLab`, `1.00` or `SPMLab 1.00`, and upper or lower case does not matter.
+If the ELN does not match the file, the reader logs a warning. The conversion still works, and the
+ELN values are written to the NeXus file as you gave them.
 
 ## `.flt` data (AFM, SPMLab)
 

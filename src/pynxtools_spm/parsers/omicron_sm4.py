@@ -23,8 +23,25 @@ class Sm4Omicron(SPMBase):
     subset of it, as rounded strings.
     """
 
+    supported_vendor = "omicron"
+
     def __init__(self, file_path):
         super().__init__(file_path)
+
+    @classmethod
+    def detect_software(cls, file_path) -> tuple[str | None, str | None]:
+        """Read the software from the file signature.
+
+        The file starts with the header size (2 bytes) and a signature of 18
+        UTF-16 characters, e.g. 'STiMage 005.004 1', which gives
+        ("STiMage", "005.004").
+        """
+        with open(file_path, "rb") as file:
+            signature = file.read(2 + 36)[2:].decode("utf-16-le", errors="ignore")
+        parts = signature.split()
+        if len(parts) < 2:
+            return None, None
+        return parts[0], parts[1]
 
     def parse(self) -> dict[str, Any]:
         """

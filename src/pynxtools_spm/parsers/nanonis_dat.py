@@ -65,6 +65,20 @@ class DatGenericNanonis(SPMBase):
                     }
     """
 
+    supported_vendor = "nanonis"
+
+    @classmethod
+    def detect_software(cls, file_path) -> tuple[str | None, str | None]:
+        """Read the Nanonis version, e.g. "Generic 5".
+
+        It is the value of the header line 'NanonisMain>SW Version'.
+        """
+        for line in phs.header_lines(file_path, stop="[DATA]"):
+            key, _, value = line.partition("\t")
+            if key == "NanonisMain>SW Version":
+                return None, value.strip() or None
+        return None, None
+
     def __init__(self, file_name: str) -> None:
         """Initialize object level variables."""
         # Note: If get some information about machines or vendors which makes

@@ -6,10 +6,18 @@ import numpy as np
 from pynxtools import logger as pynx_logger
 
 from pynxtools_spm.parsers.base_parser import SPMBase
+from pynxtools_spm.parsers.helpers import read_nanoscope_version
 
 
 class TxtBruker(SPMBase):
     """Parser for Bruker TXT files."""
+
+    supported_vendor = "bruker"
+
+    @classmethod
+    def detect_software(cls, file_path) -> tuple[str | None, str | None]:
+        """Read the NanoScope version, e.g. ("NanoScope", "9.40")."""
+        return read_nanoscope_version(file_path)
 
     @staticmethod
     def _normalize_section_name(raw_name: str) -> str:
