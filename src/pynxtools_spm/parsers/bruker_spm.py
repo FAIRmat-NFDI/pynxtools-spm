@@ -29,6 +29,7 @@ from pynxtools import logger as pynx_logger
 from pynxtools.units import ureg
 
 from pynxtools_spm.parsers.base_parser import SPMBase
+from pynxtools_spm.parsers.helpers import read_nanoscope_version
 
 # The ASCII header is Windows written text with single byte characters
 # ('µ' is 0xB5, '°' is 0xB0); 'latin-1' decodes all 256 byte values without
@@ -81,6 +82,13 @@ class SpmBruker(SPMBase):
     flat per-channel dict and the section a key came from is part of the key
     path this parser exposes.
     """
+
+    supported_vendor = "bruker"
+
+    @classmethod
+    def detect_software(cls, file_path) -> tuple[str | None, str | None]:
+        """Read the NanoScope version, e.g. ("NanoScope", "9.40")."""
+        return read_nanoscope_version(file_path)
 
     def parse(self, encoding: str = HEADER_ENCODING) -> dict[str, Any]:
         """Parse the Bruker SPM file into a slash separated key-value dict.

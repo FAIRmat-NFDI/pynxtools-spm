@@ -35,76 +35,87 @@ import logging
 from pathlib import Path, PosixPath
 import os
 
+from pynxtools import logger as pynx_logger
+from pynxtools.dataconverter.readers.parsers.versioning import normalize_version
+
+from pynxtools_spm.parsers.base_parser import SPMBase
+
 logger = logging.getLogger(__name__)
 logging.basicConfig(level=logging.DEBUG, format="%(levelname)s - %(message)s")
 
+ELN_VENDOR_KEY = "/ENTRY[entry]/INSTRUMENT[instrument]/software/vendor"
+ELN_MODEL_KEY = "/ENTRY[entry]/INSTRUMENT[instrument]/software/model"
+
+
+def _version_key(text: str) -> tuple[int | str, ...]:
+    """Turn a version text into a tuple for comparing.
+
+    Case and separators do not matter, and neither do zeros at the end, e.g.
+    "Generic 5e" and "generic5E" give ("GENERIC", 5, "E"), and "1.0" and
+    "1.00" both give (1,).
+    """
+    try:
+        parts = list(normalize_version(text))
+    except ValueError:
+        return ()
+    while parts and parts[-1] == 0:
+        parts.pop()
+    return tuple(parts)
+
+
+def _warn_if_eln_differs(parser: type[SPMBase], file: str | Path, eln: dict) -> None:
+    """Warn if the ELN gives another vendor or software than the file itself.
+
+    The parser is chosen by the file extension. The ELN values are still
+    written to the NeXus file as they are, so old ELN files keep working.
+    """
+    file_name = os.path.basename(file)
+    vendor = eln.get(ELN_VENDOR_KEY)
+    if vendor and str(vendor).replace(" ", "").lower() != parser.supported_vendor:
+        pynx_logger.warning(
+            f"The ELN gives the vendor {vendor!r}, but {file_name} is read as a "
+            f"{parser.supported_vendor} file. The ELN value is written as it is."
+        )
+
+    model = eln.get(ELN_MODEL_KEY)
+    if not model:
+        return
+    try:
+        name, version = parser.detect_software(file)
+    except (OSError, ValueError) as exc:
+        logger.debug(f"Could not read the software from {file_name}: {exc}")
+        return
+    # The ELN may give the name, the version or both, e.g. "SPMLab", "1.00"
+    # or "SPMLab 1.00".
+    written_by = [
+        text
+        for text in (name, version, f"{name} {version}" if name and version else None)
+        if text
+    ]
+    if written_by and _version_key(str(model)) not in map(_version_key, written_by):
+        pynx_logger.warning(
+            f"The ELN gives the software {model!r}, but {file_name} was written by "
+            f"{written_by[-1]!r}. The ELN value is written as it is."
+        )
+
 
 class SPMParser:
-    """This class is intended for taking care of vendor's name,
-    experiment (stm, sts, afm) and software versions.
+    """Choose the parser for a raw file and run it.
 
-    Raises
-    ------
-    ValueError
-        If experiment is not in ['sts', 'stm', 'afm']
-    ValueError
-        if vendor's name is not in ['nanonis']
-    ValueError
-        if software version is not in ['Generic 5e', 'Generic 4.5']
+    The parser is chosen by the file extension. The vendor and the software
+    in the ELN are only compared with the file, and a difference gives a
+    warning.
     """
 
-    # parser navigate type
-    par_nav_t = dict[str, Union["par_nav_t", Callable]]
-    __parser_navigation: dict[str, par_nav_t] = {
-        "sxm": {
-            "nanonis": {
-                "generic5e": SxmGenericNanonis,
-                "generic4.5": SxmGenericNanonis,
-                "generic4": SxmGenericNanonis,
-                "generic5": SxmGenericNanonis,
-            }
-        },
-        "dat": {
-            "nanonis": {
-                "generic5e": DatGenericNanonis,
-                "generic5": DatGenericNanonis,
-                "generic4.5": DatGenericNanonis,
-            }
-        },
-        "sm4": {
-            "omicron": {
-                "005.0041": Sm4Omicron,
-                "5.41": Sm4Omicron,
-                "5.4": Sm4Omicron,
-            }
-        },
-        "flt": {
-            "bruker": {
-                # The FLT header reports the software as 'Program=SPMLab' and
-                # 'Version=1.00', so the ELN may spell the model either way.
-                "spmlab1.00": FltBruker,
-                "spmlab1.0": FltBruker,
-                "spmlab": FltBruker,
-                "1.00": FltBruker,
-            },
-        },
-        "spm": {
-            "bruker": {
-                "9.64": SpmBruker,
-            }
-        },
-        "txt": {
-            "bruker": {
-                "nanoscope": TxtBruker,
-            }
-        },
-        "jpk": {
-            "jpk": {
-                # 'FileFormatVersion' (tag 0x8000) of the reference file.
-                "6.4.22": JpkJpk,
-                "6.4": JpkJpk,
-            }
-        },
+    # The parser for each file extension.
+    __parser_by_extension: dict[str, type[SPMBase]] = {
+        "sxm": SxmGenericNanonis,
+        "dat": DatGenericNanonis,
+        "sm4": Sm4Omicron,
+        "flt": FltBruker,
+        "spm": SpmBruker,
+        "txt": TxtBruker,
+        "jpk": JpkJpk,
     }
 
     def __get_appropriate_parser(
@@ -120,8 +131,8 @@ class SPMParser:
         file : Union[str, Path]
             File path to parse.
         eln : Dict
-            User provided eln file (yaml) that must contain all the info about
-            experiment, vendor's name and version of the vendor's software.
+            The flattened ELN. Its vendor and software are compared with the
+            file, and a difference gives a warning.
         file_ext : Optional[str], optional
             File extension (e.g. 'sxm'), by default None
         Returns
@@ -138,39 +149,15 @@ class SPMParser:
                     file_ext = file.rsplit(".", 1)[-1]
         # Vendors do not agree on the case of the extension, e.g. Bruker writes '.FLT'.
         file_ext = file_ext.lower() if file_ext is not None else None
-        parser: Callable | None = None
-        # experiment_t_key: str = "/ENTRY[entry]/experiment_type"
-        # experiment_t: str = eln[experiment_t_key]
         try:
-            experiment_dict: SPMParser.par_nav_t = self.__parser_navigation[file_ext]
+            parser = self.__parser_by_extension[file_ext]
         except KeyError as exc:
             raise KeyError(
-                f"Add correct experiment type in ELN file "
-                f" from {list(self.__parser_navigation.keys())}."
+                f"No parser for files ending in '.{file_ext}'. Supported "
+                f"extensions: {list(self.__parser_by_extension)}."
             ) from exc
-
-        vendor_key: str = "/ENTRY[entry]/INSTRUMENT[instrument]/software/vendor"
-        vendor_n: str = eln.get(vendor_key, None)
-        vendor_n = vendor_n.replace(" ", "").lower() if vendor_n else None
-        try:
-            vendor_dict: SPMParser.par_nav_t = experiment_dict.get(vendor_n, {})  # type: ignore[assignment]
-        except (KeyError, ValueError):
-            pass
-
-        software_v_key: str = "/ENTRY[entry]/INSTRUMENT[instrument]/software/model"
-        software_v: str = eln.get(software_v_key, None)
-        software_v = software_v.replace(" ", "").lower() if software_v else None
-        try:
-            parser = vendor_dict.get(software_v, None)  # type: ignore[assignment]
-        except (ValueError, KeyError):
-            pass
-        # collect all parsers
-        if parser is not None:
-            return iter([parser])
-        else:
-            flat_dict: dict[str, Callable] = {}
-            phs.nested_path_to_slash_separated_path(experiment_dict, flat_dict)
-            return flat_dict.values()
+        _warn_if_eln_differs(parser, file, eln or {})
+        return iter([parser])
 
     def get_raw_data_dict(
         self,

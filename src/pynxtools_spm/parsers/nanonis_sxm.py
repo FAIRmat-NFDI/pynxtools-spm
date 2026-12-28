@@ -42,6 +42,20 @@ SCAN_SIDE = None
 class SxmGenericNanonis(SPMBase):
     """Specific class for stm reader from nanonis company."""
 
+    supported_vendor = "nanonis"
+
+    @classmethod
+    def detect_software(cls, file_path) -> tuple[str | None, str | None]:
+        """Read the Nanonis version, e.g. "Generic 5".
+
+        It is the line after ':NanonisMain>SW Version:' in the header.
+        """
+        lines = phs.header_lines(file_path, stop=":SCANIT_END:")
+        for line in lines:
+            if line == ":NanonisMain>SW Version:":
+                return None, next(lines, None) or None
+        return None, None
+
     def convert_key_to_unit_and_entity(
         self, key, val, start_bracket="", end_bracket=""
     ):

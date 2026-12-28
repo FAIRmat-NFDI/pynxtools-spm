@@ -141,6 +141,19 @@ class JpkJpk(SPMBase):
     because gwyddionpy keeps only a summary of them and rounds the numbers.
     """
 
+    supported_vendor = "jpk"
+
+    @classmethod
+    def detect_software(cls, file_path) -> tuple[str | None, str | None]:
+        """Read the file format version, e.g. "6.4.22".
+
+        It is the first private TIFF tag (0x8000) of the first page.
+        """
+        with tifffile.TiffFile(file_path) as tiff:
+            tag = tiff.pages.first.tags.get(FIRST_PRIVATE_CODE)
+            version = str(tag.value).strip() if tag is not None else ""
+        return None, version or None
+
     def parse(self) -> dict[str, Any]:
         """Parse the JPK file into a slash separated key-value dict.
 

@@ -17,11 +17,14 @@ is used.
 Force files (`.jpk-force`, `.jpk-force-map`, `.jpk-qi-data`) are not supported. They are ZIP
 archives with a different layout.
 
-The parser is selected from the file extension together with the ELN entries
-`INSTRUMENT[instrument]/software/vendor` and `INSTRUMENT[instrument]/software/model`. Set
-`vendor: jpk` and, as `model`, the software version, e.g. `6.4.22`. If `model` is empty or
-not known to the reader, the reader tries every parser registered for `.jpk`. Today there is only
-one, so the file is still read.
+The reader knows from the file extension which parser to use, so the ELN does not need to
+say anything about the software. Each `.jpk` file also stores the version of its file format, e.g.
+`6.4.22`, and the reader reads it from the file.
+
+You can still give `vendor: jpk` and the version as `model` under
+`INSTRUMENT[instrument]/software` in the ELN file. In that case, the reader checks them against
+the file. If they do not match, the reader logs a warning. The conversion still works, and the ELN
+values are written to the NeXus file as you gave them.
 
 ## `.jpk` data (AFM)
 

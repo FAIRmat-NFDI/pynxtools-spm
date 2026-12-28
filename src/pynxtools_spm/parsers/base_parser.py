@@ -22,10 +22,15 @@ A short description on STS reader which also suitable for file from STM .
 import os
 from abc import ABC, abstractmethod
 from pathlib import Path
+from typing import ClassVar
 
 
 class SPMBase(ABC):
     """Base class for all the SPM readers."""
+
+    # The vendor whose files the parser reads, in lower case and without
+    # spaces, e.g. "nanonis". The reader compares it with the vendor in the ELN.
+    supported_vendor: ClassVar[str] = ""
 
     def __init__(self, file_path: str | Path) -> None:
         super().__init__()
@@ -33,6 +38,21 @@ class SPMBase(ABC):
             self.file_path = file_path
         else:
             raise FileNotFoundError(f"File {file_path} not found.")
+
+    @classmethod
+    def detect_software(cls, file_path: str | Path) -> tuple[str | None, str | None]:
+        """Read the name and the version of the software that wrote the file.
+
+        Only the start of the file is read, so this is fast. A parser that
+        cannot tell returns ``(None, None)``.
+
+        Returns
+        -------
+        tuple
+            The software name and its version, e.g. ``("SPMLab", "1.00")``.
+            Either of them may be None.
+        """
+        return None, None
 
     @abstractmethod
     def parse(self, *args, **kwargs):
