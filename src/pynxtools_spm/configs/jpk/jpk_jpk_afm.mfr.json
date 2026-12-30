@@ -1,0 +1,16 @@
+{
+  "/ENTRY[entry]/@default": "height_trace",
+  "/ENTRY[entry]/scan_mode": "@attrs:/CHANNEL/header/Scan/Feedback_Mode",
+  "/ENTRY[entry]/INSTRUMENT[instrument]/height_piezo_sensor/SPM_POSITIONER[spm_positioner]/z_controller/K_p": "@attrs:/CHANNEL/header/Scan/Feedback_pGain",
+  "/ENTRY[entry]/INSTRUMENT[instrument]/height_piezo_sensor/SPM_POSITIONER[spm_positioner]/z_controller/K_i": "@attrs:/CHANNEL/header/Scan/Feedback_iGain",
+  "/ENTRY[entry]/INSTRUMENT[instrument]/height_piezo_sensor/SPM_POSITIONER[spm_positioner]/z_controller/set_point": "@attrs:/CHANNEL/header/Scan/Feedback_Setpoint",
+  "/ENTRY[entry]/INSTRUMENT[instrument]/height_piezo_sensor/SPM_POSITIONER[spm_positioner]/z_controller/set_point/@units": "V",
+  "/ENTRY[entry]/INSTRUMENT[instrument]/height_piezo_sensor/SPM_POSITIONER[spm_positioner]/z_controller/controller_label": "z_controller",
+  "/ENTRY[entry]/INSTRUMENT[instrument]/SCAN_ENVIRONMENT[scan_environment]/SPM_SCAN_CONTROL[spm_scan_control]/scanTAG[scan_name]": "@attrs:/file_name",
+  "/ENTRY[entry]/INSTRUMENT[instrument]/SCAN_ENVIRONMENT[scan_environment]/SPM_SCAN_CONTROL[spm_scan_control]/scan_region/scan_angleN[scan_angle_x]": "@attrs:/CHANNEL/header/Scan/Grid_Theta",
+  "/ENTRY[entry]/INSTRUMENT[instrument]/SCAN_ENVIRONMENT[scan_environment]/SPM_SCAN_CONTROL[spm_scan_control]/scan_region/scan_angleN[scan_angle_x]/@units": "rad",
+  "/ENTRY[entry]/INSTRUMENT[instrument]/SCAN_ENVIRONMENT[scan_environment]/SPM_SCAN_CONTROL[spm_scan_control]/meshSCAN[mesh_scan]/scan_pointsN[scan_points_x]": "@attrs:/CHANNEL/header/Scan/0x8046",
+  "/ENTRY[entry]/INSTRUMENT[instrument]/SCAN_ENVIRONMENT[scan_environment]/SPM_SCAN_CONTROL[spm_scan_control]/meshSCAN[mesh_scan]/scan_pointsN[scan_points_y]": "@attrs:/CHANNEL/header/Scan/0x8047",
+  "/ENTRY[entry]/INSTRUMENT[instrument]/SCAN_ENVIRONMENT[scan_environment]/SPM_SCAN_CONTROL[spm_scan_control]/scan_type": "mesh",
+  "/ENTRY[entry]/INSTRUMENT[instrument]/SCAN_ENVIRONMENT[scan_environment]/SPM_SCAN_CONTROL[spm_scan_control]/scan_control_type": "continuous"
+}
