@@ -1,0 +1,17 @@
+{
+  "/ENTRY[entry]/@default": "z_forward",
+  "/ENTRY[entry]/experiment_description": "@attrs:/Text",
+  "/ENTRY[entry]/INSTRUMENT[instrument]/SPM_CANTILEVER[spm_cantilever]/cantilever_oscillator/reference_phase": "@attrs:@2:CantPhase",
+  "/ENTRY[entry]/INSTRUMENT[instrument]/SPM_CANTILEVER[spm_cantilever]/cantilever_oscillator/reference_phase/@units": "deg",
+  "/ENTRY[entry]/INSTRUMENT[instrument]/SPM_CANTILEVER[spm_cantilever]/cantilever_oscillator/frequency_harmonic": "@attrs:Harmonics To Correct",
+  "/ENTRY[entry]/INSTRUMENT[instrument]/SPM_CANTILEVER[spm_cantilever]/cantilever_oscillator/frequency_shift": "@attrs:/Phase Shift",
+  "/ENTRY[entry]/INSTRUMENT[instrument]/SPM_CANTILEVER[spm_cantilever]/cantilever_oscillator/frequency_cutoff": "@attrs:Adaptive x CutOffFreq",
+  "/ENTRY[entry]/INSTRUMENT[instrument]/SPM_CANTILEVER[spm_cantilever]/cantilever_oscillator/frequency_cutoff/@units": "Hz",
+  "/ENTRY[entry]/INSTRUMENT[instrument]/SPM_CANTILEVER[spm_cantilever]/amplitude_positioner/actuator/feedback/K_p": "@attrs:Tapping Engage Fast P Gain",
+  "/ENTRY[entry]/INSTRUMENT[instrument]/SPM_CANTILEVER[spm_cantilever]/amplitude_positioner/actuator/feedback/K_i": "@attrs:Tapping Engage Fast I Gain",
+  "/ENTRY[entry]/INSTRUMENT[instrument]/phase_lock_loop/phase_bandwidth": "@attrs:@2:LockInBW1",
+  "/ENTRY[entry]/INSTRUMENT[instrument]/phase_lock_loop/phase_bandwidth/@units": "kHz",
+  "/ENTRY[entry]/INSTRUMENT[instrument]/lockin_amplifier/reference_frequency": "@attrs:/Scanner_list/0/@2:ReferenceFrequencyTappingMode",
+  "/ENTRY[entry]/INSTRUMENT[instrument]/lockin_amplifier/reference_frequency/@units": "@attrs:/Scanner_list/0/@2:ReferenceFrequencyTappingMode/@units",
+  "/ENTRY[entry]/INSTRUMENT[instrument]/height_piezo_sensor/piezo_configuration/calibration/calibration_type": "active"
+}

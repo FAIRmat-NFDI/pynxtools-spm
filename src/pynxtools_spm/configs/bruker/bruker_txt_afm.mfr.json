@@ -1,0 +1,21 @@
+{
+  "/ENTRY[entry]/@default": "deflection_retrace",
+  "/ENTRY[entry]/scan_mode": "non-contact mode",
+  "/ENTRY[entry]/scan_type": "Approach and retrace",
+  "/ENTRY[entry]/INSTRUMENT[instrument]/SPM_CANTILEVER[spm_cantilever]/cantilever_oscillator/reference_amplitude": "@attrs:/Ciao_scan_list/0/Free_Amplitude",
+  "/ENTRY[entry]/INSTRUMENT[instrument]/SPM_CANTILEVER[spm_cantilever]/cantilever_oscillator/reference_amplitude/@units": "mV",
+  "/ENTRY[entry]/INSTRUMENT[instrument]/SPM_CANTILEVER[spm_cantilever]/cantilever_oscillator/reference_frequency": "@attrs:/Ciao_scan_list/0/@2:CantFrequency",
+  "/ENTRY[entry]/INSTRUMENT[instrument]/SPM_CANTILEVER[spm_cantilever]/cantilever_oscillator/reference_frequency/@units": "@attrs:/Ciao_scan_list/0/@2:CantFrequency/unit",
+  "/ENTRY[entry]/INSTRUMENT[instrument]/SPM_CANTILEVER[spm_cantilever]/cantilever_oscillator/frequency_harmonic": "@attrs:/Ciao_scan_list/0/Harmonics_To_Correct",
+  "/ENTRY[entry]/INSTRUMENT[instrument]/SPM_CANTILEVER[spm_cantilever]/cantilever_oscillator/frequency_cutoff": "@attrs:/Scanner_list/0/Adaptive_x_CutOffFreq",
+  "/ENTRY[entry]/INSTRUMENT[instrument]/SPM_CANTILEVER[spm_cantilever]/cantilever_oscillator/frequency_cutoff/@units": "Hz",
+  "/ENTRY[entry]/INSTRUMENT[instrument]/SPM_CANTILEVER[spm_cantilever]/cantilever_config/spring_constant": "@attrs:/Ciao_force_image_list/0/Spring_Constant",
+  "/ENTRY[entry]/INSTRUMENT[instrument]/SPM_CANTILEVER[spm_cantilever]/cantilever_config/spring_constant/@units": "N/m",
+  "/ENTRY[entry]/INSTRUMENT[instrument]/height_piezo_sensor/piezo_configuration/calibration/calibration_type": "active",
+  "/ENTRY[entry]/INSTRUMENT[instrument]/SCAN_ENVIRONMENT[scan_environment]/head_temperature": "@attrs:/Ciao_force_list/0/Temperature_(Celsius)",
+  "/ENTRY[entry]/INSTRUMENT[instrument]/SCAN_ENVIRONMENT[scan_environment]/head_temperature/@units": "°C",
+  "/ENTRY[entry]/INSTRUMENT[instrument]/SCAN_ENVIRONMENT[scan_environment]/SPM_SCAN_CONTROL[spm_scan_control]/scan_region/scan_offset_valueN[scan_offset_value_x]": "@attrs:/Ciao_scan_list/0/X_Offset",
+  "/ENTRY[entry]/INSTRUMENT[instrument]/SCAN_ENVIRONMENT[scan_environment]/SPM_SCAN_CONTROL[spm_scan_control]/scan_region/scan_offset_valueN[scan_offset_value_x]/@units": "nm",
+  "/ENTRY[entry]/INSTRUMENT[instrument]/SCAN_ENVIRONMENT[scan_environment]/SPM_SCAN_CONTROL[spm_scan_control]/scan_region/scan_offset_valueN[scan_offset_value_y]": "@attrs:/Ciao_scan_list/0/Y_Offset",
+  "/ENTRY[entry]/INSTRUMENT[instrument]/SCAN_ENVIRONMENT[scan_environment]/SPM_SCAN_CONTROL[spm_scan_control]/scan_region/scan_offset_valueN[scan_offset_value_y]/@units": "nm"
+}
